@@ -4,402 +4,38 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080b12">
-  <meta name="description" content="Download Starling/Horizon stable releases and previews directly from GitHub.">
+  <meta name="description" content="Starling/Horizon is temporarily discontinued. Existing releases remain available from GitHub.">
   <title>Starling/Horizon — Download Center</title>
   <style>
-    :root {
-      color-scheme: dark;
-      --bg: #080b12;
-      --panel: #101622;
-      --panel-2: #151e2d;
-      --line: rgba(165, 185, 215, .14);
-      --text: #f4f7fb;
-      --muted: #98a6ba;
-      --blue: #66a6ff;
-      --cyan: #6de0d0;
-      --green: #8ce0b0;
-      --radius: 20px;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--text);
-      background:
-        radial-gradient(ellipse at 80% 0%, rgba(46, 112, 207, .18), transparent 36rem),
-        radial-gradient(ellipse at 5% 28%, rgba(51, 196, 174, .08), transparent 28rem),
-        var(--bg);
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      min-height: 78px; border-bottom: 1px solid var(--line);
-    }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 750; letter-spacing: -.03em; }
-    .brand-mark {
-      width: 38px; height: 38px; display: grid; place-items: center;
-      border-radius: 12px; color: #06111b; font-size: 19px; font-weight: 900;
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      box-shadow: 0 8px 28px rgba(83, 166, 255, .22);
-    }
-    .nav { display: flex; gap: 25px; color: var(--muted); font-size: 13px; }
-    .nav a:hover, .text-link:hover { color: var(--text); }
-    .repo-link {
-      border: 1px solid var(--line); border-radius: 999px; padding: 10px 15px;
-      color: #d9e4f4; font-size: 12px; font-weight: 650;
-    }
-    .hero { padding: 76px 0 44px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 40px; align-items: center; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px; color: var(--cyan);
-      text-transform: uppercase; letter-spacing: .15em; font-size: 10px; font-weight: 800;
-    }
-    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
-    h1 { margin: 18px 0 15px; font-size: clamp(42px, 6.5vw, 72px); line-height: .99; letter-spacing: -.065em; }
-    h1 span { color: var(--blue); }
-    .hero-subtitle {
-      margin: -3px 0 17px; color: var(--cyan); font-size: 14px;
-      font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
-    }
-    .credits {
-      display: flex; align-items: center; flex-wrap: wrap; gap: 9px;
-      margin: 0 0 19px;
-    }
-    .credits-label {
-      color: var(--muted); font-size: 10px; font-weight: 800;
-      letter-spacing: .12em; text-transform: uppercase; margin-right: 2px;
-    }
-    .credit-link {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px;
-      color: #d9e4f4; background: rgba(255,255,255,.025);
-      font-size: 11px; font-weight: 700; transition: .2s ease;
-    }
-    .credit-link:hover {
-      color: var(--text); border-color: rgba(109,224,208,.4);
-      background: rgba(109,224,208,.07); transform: translateY(-1px);
-    }
-    .credit-link svg { width: 15px; height: 15px; flex: 0 0 15px; }
-    .lead { max-width: 610px; color: var(--muted); font-size: 16px; line-height: 1.8; margin: 0; }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 27px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      min-height: 47px; padding: 0 19px; border-radius: 12px; border: 1px solid transparent;
-      font-size: 13px; font-weight: 750; cursor: pointer; transition: .2s ease;
-    }
-    .btn-primary { color: #07111d; background: linear-gradient(110deg, var(--cyan), #86b9ff); box-shadow: 0 10px 30px rgba(73, 164, 255, .18); }
-    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
-    .btn-secondary { color: var(--text); border-color: var(--line); background: rgba(255,255,255,.025); }
-    .btn-secondary:hover { background: rgba(255,255,255,.07); }
-    .hero-art {
-      min-height: 270px; border: 1px solid var(--line); border-radius: 28px;
-      background: linear-gradient(145deg, rgba(27, 44, 67, .9), rgba(13, 20, 32, .8));
-      display: grid; place-items: center; position: relative; overflow: hidden;
-    }
-    .hero-art:before, .hero-art:after { content: ""; position: absolute; border: 1px solid rgba(109,224,208,.18); border-radius: 50%; width: 260px; height: 260px; }
-    .hero-art:after { width: 330px; height: 330px; border-color: rgba(102,166,255,.12); }
-    .cube {
-      z-index: 1; width: 118px; height: 118px; display: grid; place-items: center;
-      border-radius: 30px; font-size: 55px; color: #07121d;
-      background: linear-gradient(140deg, #8af0d9, #6ca9ff);
-      box-shadow: 0 25px 80px rgba(75, 168, 232, .28), inset 0 1px 1px rgba(255,255,255,.8);
-      transform: rotate(-8deg);
-    }
-    .art-caption { position: absolute; bottom: 22px; color: #91a6bf; font-size: 10px; letter-spacing: .17em; text-transform: uppercase; }
-    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin: 26px 0 17px; }
-    h2 { margin: 0; font-size: 23px; letter-spacing: -.04em; }
-    .sub { color: var(--muted); font-size: 12px; margin-top: 7px; }
-    .release-card {
-      border: 1px solid rgba(110, 170, 230, .2); border-radius: var(--radius);
-      padding: 25px; background: linear-gradient(135deg, rgba(20, 31, 48, .96), rgba(13, 19, 30, .96));
-      box-shadow: 0 20px 70px rgba(0,0,0,.18);
-    }
-    .release-top { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; }
-    .tag { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border-radius: 999px; background: rgba(109,224,208,.1); color: var(--cyan); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .09em; }
-    .tag[hidden] { display: none; }
-    .version { color: #dce8f8; font-size: 12px; font-weight: 700; }
-    .release-title { font-size: 25px; font-weight: 760; letter-spacing: -.04em; margin: 18px 0 8px; }
-    .release-meta { display: flex; flex-wrap: wrap; gap: 17px; color: var(--muted); font-size: 11px; }
-    .release-body { color: #c0ccdc; line-height: 1.75; font-size: 13px; margin: 22px 0; }
-    .release-body h1, .release-body h2, .release-body h3 { font-size: 15px; letter-spacing: 0; margin: 12px 0 6px; }
-    .release-body ul { padding-left: 20px; margin: 8px 0; }
-    .release-body a { color: var(--blue); text-decoration: underline; }
-    .assets { border-top: 1px solid var(--line); padding-top: 17px; }
-    .assets-title { color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 11px; }
-    .asset {
-      display: flex; align-items: center; justify-content: space-between; gap: 15px;
-      border: 1px solid var(--line); border-radius: 13px; padding: 13px 14px; margin-top: 9px;
-      background: rgba(255,255,255,.025);
-    }
-    .asset-name { font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
-    .asset-info { color: var(--muted); font-size: 10px; margin-top: 5px; }
-    .asset-download { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; color: var(--cyan); font-size: 11px; font-weight: 800; }
-    .history { display: grid; gap: 10px; }
-    .history-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 16px;
-      padding: 17px 19px; border: 1px solid var(--line); border-radius: 14px;
-      background: rgba(16,22,34,.72);
-    }
-    .history-name { font-size: 13px; font-weight: 700; }
-    .history-date { color: var(--muted); font-size: 10px; margin-top: 5px; }
-    .history-version { color: var(--blue); font-size: 11px; font-weight: 800; }
-    .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin: 28px 0 68px; }
-    .info {
-      padding: 18px; border: 1px solid var(--line); border-radius: 15px; background: rgba(16,22,34,.65);
-    }
-    .info strong { display: block; font-size: 12px; margin: 9px 0 5px; }
-    .info span { color: var(--muted); font-size: 11px; line-height: 1.6; }
-    .info-icon { color: var(--cyan); font-size: 18px; }
-    .notice { color: #9aa9bc; border-left: 2px solid #d6a85d; padding: 10px 13px; font-size: 11px; line-height: 1.7; margin: 20px 0 0; background: rgba(214,168,93,.05); }
-    footer { border-top: 1px solid var(--line); padding: 23px 0 32px; color: var(--muted); font-size: 10px; display: flex; justify-content: space-between; gap: 15px; }
-    .status { color: var(--muted); font-size: 11px; }
-    .status[hidden] { display: none !important; }
-    .error { color: #ffb4a9; }
-    .empty { color: var(--muted); font-size: 12px; padding: 15px 0; }
-    .channel-switch {
-      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-      padding: 6px; margin: 0 0 14px; width: fit-content;
-      border: 1px solid var(--line); border-radius: 14px;
-      background: rgba(16,22,34,.72);
-    }
-    .channel-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-      min-height: 38px; padding: 0 14px; border: 1px solid transparent;
-      border-radius: 9px; color: var(--muted); background: transparent;
-      font-size: 12px; font-weight: 750; cursor: pointer;
-      transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
-    }
-    .channel-btn:hover { color: var(--text); background: rgba(255,255,255,.045); }
-    .channel-btn[aria-selected="true"] {
-      color: var(--text); border-color: rgba(109,224,208,.2);
-      background: linear-gradient(110deg, rgba(109,224,208,.13), rgba(102,166,255,.13));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
-    }
-    .channel-count {
-      min-width: 21px; padding: 3px 6px; border-radius: 999px;
-      color: var(--muted); background: rgba(255,255,255,.07);
-      font-size: 10px; text-align: center; font-variant-numeric: tabular-nums;
-    }
-    .channel-btn[aria-selected="true"] .channel-count {
-      color: var(--cyan); background: rgba(109,224,208,.12);
-    }
-    #release-content[hidden], #channel-empty[hidden] { display: none !important; }
-    .channel-empty-state {
-      position: relative; overflow: hidden; display: grid; justify-items: center;
-      padding: 34px 22px 30px; text-align: center;
-      border: 1px dashed rgba(109,224,208,.24); border-radius: 17px;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(109,224,208,.09), transparent 17rem),
-        rgba(255,255,255,.018);
-    }
-    .channel-empty-icon {
-      width: 62px; height: 62px; display: grid; place-items: center;
-      margin-bottom: 17px; border: 1px solid rgba(109,224,208,.2);
-      border-radius: 19px; color: var(--cyan);
-      background: linear-gradient(145deg, rgba(109,224,208,.13), rgba(102,166,255,.1));
-      box-shadow: 0 12px 35px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.05);
-    }
-    .channel-empty-icon svg { width: 29px; height: 29px; }
-    .channel-empty-label {
-      display: inline-flex; align-items: center; gap: 7px;
-      margin-bottom: 11px; padding: 6px 9px; border-radius: 999px;
-      color: var(--cyan); background: rgba(109,224,208,.09);
-      font-size: 9px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase;
-    }
-    .channel-empty-label .pulse { width: 6px; height: 6px; }
-    .channel-empty-title { margin: 0; color: var(--text); font-size: 21px; letter-spacing: -.04em; }
-    .channel-empty-description {
-      max-width: 470px; margin: 9px 0 0; color: var(--muted);
-      font-size: 12px; line-height: 1.8;
-    }
-    .channel-empty-actions {
-      display: flex; align-items: center; justify-content: center;
-      flex-wrap: wrap; gap: 9px; margin-top: 21px;
-    }
-    .empty-button {
-      min-height: 39px; padding: 0 13px; border: 1px solid var(--line);
-      border-radius: 10px; color: var(--text); background: rgba(255,255,255,.035);
-      font-size: 11px; font-weight: 750; cursor: pointer; transition: .2s ease;
-    }
-    .empty-button.primary {
-      color: #07111d; border-color: transparent;
-      background: linear-gradient(110deg, var(--cyan), #86b9ff);
-    }
-    .empty-button:hover { transform: translateY(-2px); border-color: rgba(109,224,208,.35); }
-    .empty-button.primary:hover { filter: brightness(1.06); }
-    .empty-button[hidden] { display: none !important; }
-
-    body { -webkit-tap-highlight-color: transparent; }
-    .topbar {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(8, 11, 18, .82);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    }
-    .scroll-progress {
-      position: fixed; inset: 0 auto auto 0; z-index: 100;
-      width: 100%; height: 3px; transform: scaleX(0);
-      transform-origin: left center;
-      background: linear-gradient(90deg, var(--cyan), var(--blue), #a98cff);
-      box-shadow: 0 0 14px rgba(102, 166, 255, .55);
-      pointer-events: none;
-    }
-    .brand-mark { animation: brand-glow 4s ease-in-out infinite; }
-    .hero-art {
-      isolation: isolate;
-      transition: border-color .35s ease, box-shadow .35s ease, transform .35s ease;
-    }
-    .hero-art:before { animation: ring-turn 24s linear infinite; }
-    .hero-art:after { animation: ring-turn 32s linear infinite reverse; }
-    .hero-art:hover {
-      transform: translateY(-4px);
-      border-color: rgba(109,224,208,.35);
-      box-shadow: 0 24px 65px rgba(32, 116, 164, .14);
-    }
-    .cube {
-      animation: cube-float 5s ease-in-out infinite;
-      transition: filter .3s ease, box-shadow .3s ease;
-    }
-    .hero-art:hover .cube {
-      filter: saturate(1.16) brightness(1.07);
-      box-shadow: 0 28px 90px rgba(75, 168, 232, .4), inset 0 1px 1px rgba(255,255,255,.9);
-    }
-    .hero-subtitle {
-      background: linear-gradient(90deg, var(--cyan), #a5c9ff, var(--cyan));
-      background-size: 180% auto;
-      -webkit-background-clip: text; background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: subtitle-shine 7s linear infinite;
-    }
-    .btn, .credit-link, .repo-link, .asset, .history-item {
-      position: relative; overflow: hidden;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-      transition:
-        transform .18s cubic-bezier(.2,.8,.2,1),
-        border-color .22s ease, background .22s ease,
-        box-shadow .22s ease, filter .22s ease;
-    }
-    .btn-primary { box-shadow: 0 10px 30px rgba(73, 164, 255, .2), inset 0 1px 0 rgba(255,255,255,.28); }
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 15px 38px rgba(73, 164, 255, .3), inset 0 1px 0 rgba(255,255,255,.35);
-    }
-    .btn-secondary:hover, .repo-link:hover, .credit-link:hover {
-      transform: translateY(-2px);
-      border-color: rgba(109,224,208,.35);
-      box-shadow: 0 9px 24px rgba(0,0,0,.16);
-    }
-    .asset, .history-item {
-      transition:
-        transform .2s cubic-bezier(.2,.8,.2,1),
-        border-color .2s ease, background .2s ease, box-shadow .2s ease;
-    }
-    .asset:hover, .history-item:hover {
-      transform: translateY(-3px);
-      border-color: rgba(109,224,208,.32);
-      background: rgba(109,224,208,.055);
-      box-shadow: 0 12px 30px rgba(0,0,0,.17);
-    }
-    .asset-download { transition: transform .2s ease, letter-spacing .2s ease; }
-    .asset:hover .asset-download { transform: translateX(3px); letter-spacing: .02em; }
-    .info {
-      transition: transform .25s ease, border-color .25s ease, background .25s ease, box-shadow .25s ease;
-    }
-    .info:hover {
-      transform: translateY(-4px);
-      border-color: rgba(109,224,208,.25);
-      background: rgba(20,31,48,.82);
-      box-shadow: 0 14px 32px rgba(0,0,0,.16);
-    }
-    .info-icon { transition: transform .25s ease, color .25s ease; }
-    .info:hover .info-icon { transform: translateY(-2px) scale(1.12); color: #a4f3e7; }
-    .nav a, .text-link { transition: color .2s ease; }
-    .btn:active, .credit-link:active, .repo-link:active,
-    .asset:active, .history-item:active, .channel-btn:active {
-      transform: scale(.975);
-      filter: brightness(1.12);
-      box-shadow: inset 0 2px 8px rgba(0,0,0,.2);
-    }
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid var(--cyan); outline-offset: 4px;
-    }
-    .tap-ripple {
-      position: absolute; z-index: 2; border-radius: 50%;
-      pointer-events: none; background: rgba(255,255,255,.25);
-      transform: scale(0); animation: tap-ripple .62s cubic-bezier(.15,.7,.25,1) forwards;
-      mix-blend-mode: screen;
-    }
-    .reveal {
-      opacity: 0; transform: translateY(18px);
-      transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1);
-      transition-delay: var(--reveal-delay, 0ms);
-    }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
-
-    @keyframes tap-ripple {
-      to { transform: scale(1); opacity: 0; }
-    }
-    @keyframes cube-float {
-      0%, 100% { transform: translateY(0) rotate(-8deg); }
-      50% { transform: translateY(-10px) rotate(-4deg); }
-    }
-    @keyframes ring-turn {
-      from { transform: rotate(0deg) scale(1); }
-      to { transform: rotate(360deg) scale(1.025); }
-    }
-    @keyframes brand-glow {
-      0%, 100% { box-shadow: 0 8px 28px rgba(83,166,255,.2); }
-      50% { box-shadow: 0 8px 34px rgba(109,224,208,.4); }
-    }
-    @keyframes subtitle-shine {
-      from { background-position: 100% center; }
-      to { background-position: -80% center; }
-    }
-
-    @media (max-width: 760px) {
-      .topbar { top: 0; }
-      .hero-art:hover { transform: none; }
-      .btn-primary:hover, .btn-secondary:hover, .repo-link:hover,
-      .credit-link:hover, .asset:hover, .history-item:hover { transform: none; }
-      .wrap { width: min(100% - 30px, 560px); }
-      .nav { display: none; }
-      .hero { padding: 55px 0 30px; grid-template-columns: 1fr; gap: 25px; }
-      .hero-art { min-height: 190px; }
-      .cube { width: 88px; height: 88px; border-radius: 24px; font-size: 42px; }
-      .release-card { padding: 18px; }
-      .release-title { font-size: 21px; }
-      .info-grid { grid-template-columns: 1fr; margin-bottom: 48px; }
-      .section-head { align-items: start; flex-direction: column; }
-      .channel-switch { width: 100%; }
-      .channel-btn { flex: 1; padding: 0 10px; }
-      footer { flex-direction: column; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *:before, *:after {
-        scroll-behavior: auto !important;
-        animation: none !important;
-        transition: none !important;
-      }
-      .reveal { opacity: 1 !important; transform: none !important; }
-      .scroll-progress { transition: none !important; }
-    }
+    :root{color-scheme:dark;--bg:#080b12;--panel:#101622;--panel-2:#151e2d;--line:rgba(165,185,215,.14);--text:#f4f7fb;--muted:#98a6ba;--blue:#66a6ff;--cyan:#6de0d0;--green:#8ce0b0;--amber:#f0c477;--radius:20px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 80% 0%,rgba(46,112,207,.18),transparent 36rem),radial-gradient(ellipse at 5% 28%,rgba(51,196,174,.08),transparent 28rem),var(--bg);-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+    .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;min-height:78px;border-bottom:1px solid var(--line);background:rgba(8,11,18,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:-.03em}.brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;color:#06111b;font-size:19px;font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--blue));box-shadow:0 8px 28px rgba(83,166,255,.22);animation:brand-glow 4s ease-in-out infinite}.nav{display:flex;gap:25px;color:var(--muted);font-size:13px}.nav a,.text-link{transition:color .2s ease}.nav a:hover,.text-link:hover{color:var(--text)}.repo-link{border:1px solid var(--line);border-radius:999px;padding:10px 15px;color:#d9e4f4;font-size:12px;font-weight:650}
+    .notice-wrap{padding-top:18px}.discontinued-notice{position:relative;display:flex;align-items:flex-start;gap:13px;padding:15px 17px;border:1px solid rgba(240,196,119,.3);border-radius:15px;background:linear-gradient(110deg,rgba(240,196,119,.105),rgba(240,196,119,.035));box-shadow:0 12px 35px rgba(0,0,0,.13)}.notice-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid rgba(240,196,119,.28);border-radius:11px;color:var(--amber);background:rgba(240,196,119,.09)}.notice-icon svg{width:18px;height:18px}.notice-copy{min-width:0}.notice-label{display:inline-flex;align-items:center;gap:7px;margin:0 0 5px;color:var(--amber);font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}.notice-label:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 11px rgba(240,196,119,.65)}.notice-message{margin:0;color:#d7deea;font-size:12px;line-height:1.7}.notice-message strong{color:var(--text)}
+    .hero{padding:64px 0 44px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);text-transform:uppercase;letter-spacing:.15em;font-size:10px;font-weight:800}.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}h1{margin:18px 0 15px;font-size:clamp(42px,6.5vw,72px);line-height:.99;letter-spacing:-.065em}h1 span{color:var(--blue)}.hero-subtitle{margin:-3px 0 17px;color:var(--cyan);font-size:14px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;background:linear-gradient(90deg,var(--cyan),#a5c9ff,var(--cyan));background-size:180% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:subtitle-shine 7s linear infinite}.credits{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:0 0 19px}.credit-link{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid var(--line);border-radius:999px;color:#d9e4f4;background:rgba(255,255,255,.025);font-size:11px;font-weight:700}.credit-link svg{width:15px;height:15px;flex:0 0 15px}.lead{max-width:610px;color:var(--muted);font-size:16px;line-height:1.8;margin:0}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:47px;padding:0 19px;border-radius:12px;border:1px solid transparent;font-size:13px;font-weight:750;cursor:pointer}.btn-primary{color:#07111d;background:linear-gradient(110deg,var(--cyan),#86b9ff);box-shadow:0 10px 30px rgba(73,164,255,.18)}.btn-secondary{color:var(--text);border-color:var(--line);background:rgba(255,255,255,.025)}.hero-art{min-height:270px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,rgba(27,44,67,.9),rgba(13,20,32,.8));display:grid;place-items:center;position:relative;overflow:hidden;isolation:isolate}.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid rgba(109,224,208,.18);border-radius:50%;width:260px;height:260px;animation:ring-turn 24s linear infinite}.hero-art:after{width:330px;height:330px;border-color:rgba(102,166,255,.12);animation-duration:32s;animation-direction:reverse}.cube{z-index:1;width:118px;height:118px;display:grid;place-items:center;border-radius:30px;font-size:55px;color:#07121d;background:linear-gradient(140deg,#8af0d9,#6ca9ff);box-shadow:0 25px 80px rgba(75,168,232,.28),inset 0 1px 1px rgba(255,255,255,.8);animation:cube-float 5s ease-in-out infinite}.art-caption{position:absolute;bottom:22px;color:#91a6bf;font-size:10px;letter-spacing:.17em;text-transform:uppercase}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:26px 0 17px}h2{margin:0;font-size:23px;letter-spacing:-.04em}.sub{color:var(--muted);font-size:12px;margin-top:7px}.status{color:var(--muted);font-size:11px}.status[hidden]{display:none!important}.error{color:#ffb4a9}.channel-switch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px;margin:0 0 14px;width:fit-content;border:1px solid var(--line);border-radius:14px;background:rgba(16,22,34,.72)}.channel-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:38px;padding:0 14px;border:1px solid transparent;border-radius:9px;color:var(--muted);background:transparent;font-size:12px;font-weight:750;cursor:pointer}.channel-btn:hover{color:var(--text);background:rgba(255,255,255,.045)}.channel-btn[aria-selected=true]{color:var(--text);border-color:rgba(109,224,208,.2);background:linear-gradient(110deg,rgba(109,224,208,.13),rgba(102,166,255,.13));box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}.channel-count{min-width:21px;padding:3px 6px;border-radius:999px;color:var(--muted);background:rgba(255,255,255,.07);font-size:10px;text-align:center;font-variant-numeric:tabular-nums}.channel-btn[aria-selected=true] .channel-count{color:var(--cyan);background:rgba(109,224,208,.12)}
+    .release-card{border:1px solid rgba(110,170,230,.2);border-radius:var(--radius);padding:25px;background:linear-gradient(135deg,rgba(20,31,48,.96),rgba(13,19,30,.96));box-shadow:0 20px 70px rgba(0,0,0,.18)}.release-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.tag{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;background:rgba(109,224,208,.1);color:var(--cyan);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.09em}.tag[hidden]{display:none}.version{color:#dce8f8;font-size:12px;font-weight:700}.release-title{font-size:25px;font-weight:760;letter-spacing:-.04em;margin:18px 0 8px}.release-meta{display:flex;flex-wrap:wrap;gap:17px;color:var(--muted);font-size:11px}.release-body{color:#c0ccdc;line-height:1.75;font-size:13px;margin:22px 0}.release-body h1,.release-body h2,.release-body h3{font-size:15px;letter-spacing:0;margin:12px 0 6px}.release-body ul{padding-left:20px;margin:8px 0}.release-body a{color:var(--blue);text-decoration:underline}.assets{border-top:1px solid var(--line);padding-top:17px}.assets-title{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:11px}.asset{display:flex;align-items:center;justify-content:space-between;gap:15px;border:1px solid var(--line);border-radius:13px;padding:13px 14px;margin-top:9px;background:rgba(255,255,255,.025)}.asset-name{font-size:12px;font-weight:700;overflow-wrap:anywhere}.asset-info{color:var(--muted);font-size:10px;margin-top:5px}.asset-download{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;color:var(--cyan);font-size:11px;font-weight:800}.notice{color:#9aa9bc;border-left:2px solid #d6a85d;padding:10px 13px;font-size:11px;line-height:1.7;margin:20px 0 0;background:rgba(214,168,93,.05)}.history{display:grid;gap:10px}.history-item{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 19px;border:1px solid var(--line);border-radius:14px;background:rgba(16,22,34,.72)}.history-name{font-size:13px;font-weight:700}.history-date{color:var(--muted);font-size:10px;margin-top:5px}.history-version{color:var(--blue);font-size:11px;font-weight:800}.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:28px 0 68px}.info{padding:18px;border:1px solid var(--line);border-radius:15px;background:rgba(16,22,34,.65)}.info strong{display:block;font-size:12px;margin:9px 0 5px}.info span{color:var(--muted);font-size:11px;line-height:1.6}.info-icon{color:var(--cyan);font-size:18px}.empty{color:var(--muted);font-size:12px;padding:15px 0}.channel-empty-state{display:grid;justify-items:center;padding:34px 22px 30px;text-align:center;border:1px dashed rgba(109,224,208,.24);border-radius:17px;background:radial-gradient(circle at 50% 0%,rgba(109,224,208,.09),transparent 17rem),rgba(255,255,255,.018)}.channel-empty-state[hidden],#release-content[hidden]{display:none!important}.channel-empty-icon{width:62px;height:62px;display:grid;place-items:center;margin-bottom:17px;border:1px solid rgba(109,224,208,.2);border-radius:19px;color:var(--cyan);background:linear-gradient(145deg,rgba(109,224,208,.13),rgba(102,166,255,.1))}.channel-empty-icon svg{width:29px;height:29px}.channel-empty-label{display:inline-flex;align-items:center;gap:7px;margin-bottom:11px;padding:6px 9px;border-radius:999px;color:var(--cyan);background:rgba(109,224,208,.09);font-size:9px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}.channel-empty-title{margin:0;font-size:21px;letter-spacing:-.04em}.channel-empty-description{max-width:470px;margin:9px 0 0;color:var(--muted);font-size:12px;line-height:1.8}.channel-empty-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:21px}.empty-button{min-height:39px;padding:0 13px;border:1px solid var(--line);border-radius:10px;color:var(--text);background:rgba(255,255,255,.035);font-size:11px;font-weight:750;cursor:pointer}.empty-button.primary{color:#07111d;border-color:transparent;background:linear-gradient(110deg,var(--cyan),#86b9ff)}.empty-button[hidden]{display:none!important}
+    footer{border-top:1px solid var(--line);padding:23px 0 32px;color:var(--muted);font-size:10px;display:flex;justify-content:space-between;gap:15px}.scroll-progress{position:fixed;inset:0 auto auto 0;z-index:100;width:100%;height:3px;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,var(--cyan),var(--blue),#a98cff);box-shadow:0 0 14px rgba(102,166,255,.55);pointer-events:none}.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}.reveal.is-visible{opacity:1;transform:translateY(0)}.btn,.credit-link,.repo-link,.asset,.history-item{position:relative;overflow:hidden;touch-action:manipulation;transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}.btn-primary:hover,.credit-link:hover,.repo-link:hover,.asset:hover,.history-item:hover{transform:translateY(-2px)}.btn-secondary:hover{background:rgba(255,255,255,.07)}.asset:hover,.history-item:hover{border-color:rgba(109,224,208,.32);background:rgba(109,224,208,.055);box-shadow:0 12px 30px rgba(0,0,0,.17)}a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}.tap-ripple{position:absolute;z-index:2;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.25);transform:scale(0);animation:tap-ripple .62s cubic-bezier(.15,.7,.25,1) forwards;mix-blend-mode:screen}
+    @keyframes tap-ripple{to{transform:scale(1);opacity:0}}@keyframes cube-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-10px) rotate(-4deg)}}@keyframes ring-turn{from{transform:rotate(0) scale(1)}to{transform:rotate(360deg) scale(1.025)}}@keyframes brand-glow{0%,100%{box-shadow:0 8px 28px rgba(83,166,255,.2)}50%{box-shadow:0 8px 34px rgba(109,224,208,.4)}}@keyframes subtitle-shine{from{background-position:100% center}to{background-position:-80% center}}
+    @media(max-width:760px){.wrap{width:min(100% - 30px,560px)}.nav{display:none}.hero{padding:48px 0 30px;grid-template-columns:1fr;gap:25px}.hero-art{min-height:190px}.cube{width:88px;height:88px;border-radius:24px;font-size:42px}.release-card{padding:18px}.release-title{font-size:21px}.info-grid{grid-template-columns:1fr;margin-bottom:48px}.section-head{align-items:start;flex-direction:column}.channel-switch{width:100%}.channel-btn{flex:1;padding:0 10px}.topbar{min-height:68px}.discontinued-notice{padding:13px}.hero-art:hover,.btn-primary:hover,.credit-link:hover,.repo-link:hover,.asset:hover,.history-item:hover{transform:none}footer{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1!important;transform:none!important}.scroll-progress{transition:none!important}}
   </style>
 </head>
 <body>
   <header class="wrap topbar">
-    <a class="brand" href="#">
-      <span class="brand-mark">H</span>
-      <span>STARLING/HORIZON</span>
-    </a>
-    <nav class="nav" aria-label="Navigasi utama">
-      <a href="#download">Downloads</a>
-      <a href="#releases">Releases</a>
-    </nav>
+    <a class="brand" href="#"><span class="brand-mark">H</span><span>STARLING/HORIZON</span></a>
+    <nav class="nav" aria-label="Navigasi utama"><a href="#download">Downloads</a><a href="#releases">Releases</a></nav>
     <a class="repo-link" href="https://github.com/CihuyAkz/horizon-android-more-mods" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
   </header>
+
+  <div class="wrap notice-wrap">
+    <aside class="discontinued-notice" role="status" aria-label="Temporary discontinuation notice">
+      <span class="notice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+      <div class="notice-copy">
+        <div class="notice-label">Temporarily Discontinued</div>
+        <p class="notice-message"><strong>Starling/Horizon is temporarily discontinued.</strong> Development and updates are paused for now. This is only temporary, not a permanent shutdown. Existing releases remain available below, and updates may resume in the future.</p>
+      </div>
+    </aside>
+  </div>
 
   <main class="wrap">
     <section class="hero">
@@ -408,132 +44,56 @@
         <h1>Starling/<br><span>Horizon</span></h1>
         <p class="hero-subtitle">Extras</p>
         <div class="credits" aria-label="Creator credits">
-          <a class="credit-link" href="https://youtube.com/@cihuyakzyt?si=3n2hEokbUUMJXf61" target="_blank" rel="noopener noreferrer" aria-label="YouTube: @CihuyAkzYT">
-            <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
-              <path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
-            </svg>
-            <span>@CihuyAkzYT</span>
-          </a>
-          <a class="credit-link" href="https://www.tiktok.com/@cihuyakz?_r=1&_t=ZS-9BEUHmPicvn" target="_blank" rel="noopener noreferrer" aria-label="TikTok: @CihuyAkz.">
-            <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
-              <path fill="currentColor" d="M19.6 7.2a6.2 6.2 0 0 1-3.8-1.3v8.2a6.2 6.2 0 1 1-5.4-6.1v3.2a3.1 3.1 0 1 0 2.2 3V0h3.2c.2 2.4 1.6 4 3.8 4.5v2.7Z"/>
-            </svg>
-            <span>@CihuyAkz.</span>
-          </a>
+          <a class="credit-link" href="https://youtube.com/@cihuyakzyt?si=3n2hEokbUUMJXf61" target="_blank" rel="noopener noreferrer" aria-label="YouTube: @CihuyAkzYT"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg><span>@CihuyAkzYT</span></a>
+          <a class="credit-link" href="https://www.tiktok.com/@cihuyakz?_r=1&amp;_t=ZS-9BEUHmPicvn" target="_blank" rel="noopener noreferrer" aria-label="TikTok: @CihuyAkz."><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path fill="currentColor" d="M19.6 7.2a6.2 6.2 0 0 1-3.8-1.3v8.2a6.2 6.2 0 1 1-5.4-6.1v3.2a3.1 3.1 0 1 0 2.2 3V0h3.2c.2 2.4 1.6 4 3.8 4.5v2.7Z"/></svg><span>@CihuyAkz.</span></a>
         </div>
-        <p class="lead">Starling/Horizon is an unofficial Android port of Horizon, a Rust engine for Minecraft Java. View the latest version information and download release files directly from GitHub.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#download">↓ &nbsp; Download Latest</a>
-          <a class="btn btn-secondary" href="https://github.com/CihuyAkz/horizon-android-more-mods" target="_blank" rel="noopener noreferrer">View Repository ↗</a>
-        </div>
+        <p class="lead">Starling/Horizon is an unofficial Android port of Horizon, a Rust engine for Minecraft Java. View the latest version information and download existing release files directly from GitHub.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#download">↓ &nbsp; Download Latest</a><a class="btn btn-secondary" href="https://github.com/CihuyAkz/horizon-android-more-mods" target="_blank" rel="noopener noreferrer">View Repository ↗</a></div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="cube">H</div>
-        <div class="art-caption">Built for Android · Powered by Horizon</div>
-      </div>
+      <div class="hero-art" aria-hidden="true"><div class="cube">H</div><div class="art-caption">Built for Android · Powered by Horizon</div></div>
     </section>
 
     <section id="download">
-      <div class="section-head">
-        <div>
-          <h2>Download Center</h2>
-          <div class="sub">Choose a release channel to view its downloads and version history.</div>
-        </div>
-        <div class="status" id="sync-status">Connecting to GitHub…</div>
-      </div>
+      <div class="section-head"><div><h2>Download Center</h2><div class="sub">Choose a release channel to view its downloads and version history.</div></div><div class="status" id="sync-status">Connecting to GitHub…</div></div>
       <div class="channel-switch" role="tablist" aria-label="Release channel">
-        <button class="channel-btn" id="release-tab" type="button" role="tab" aria-selected="true" aria-controls="release-panel" data-channel="release">
-          Release <span class="channel-count" id="release-count">0</span>
-        </button>
-        <button class="channel-btn" id="prerelease-tab" type="button" role="tab" aria-selected="false" aria-controls="release-panel" data-channel="prerelease" tabindex="-1">
-          Preview <span class="channel-count" id="prerelease-count">0</span>
-        </button>
+        <button class="channel-btn" id="release-tab" type="button" role="tab" aria-selected="true" aria-controls="release-panel" data-channel="release">Release <span class="channel-count" id="release-count">0</span></button>
+        <button class="channel-btn" id="prerelease-tab" type="button" role="tab" aria-selected="false" aria-controls="release-panel" data-channel="prerelease" tabindex="-1">Preview <span class="channel-count" id="prerelease-count">0</span></button>
       </div>
       <article class="release-card" id="release-panel" role="tabpanel" aria-labelledby="release-tab">
         <div id="release-content">
-          <div class="release-top">
-            <span class="tag"><span class="pulse"></span><span id="release-channel-label">Latest stable</span></span>
-            <span class="tag" id="recently-updated" hidden>Recently Updated!</span>
-            <span class="version" id="version">v0.7.8</span>
-          </div>
-          <div class="release-title" id="release-title">Updating to 0.7.8</div>
-          <div class="release-meta">
-            <span id="published">8 November 2026</span>
-            <span id="asset-count">1 files available</span>
-          </div>
-          <div class="release-body" id="release-body">
-            <strong>What’s New?</strong>
-            <ul><li>Updating Launcher Version to 0.7.8</li><li>No new mods being added yet.</li></ul>
-          </div>
-          <div class="assets">
-            <div class="assets-title">Download files</div>
-            <div id="assets-list">
-              <a class="asset" href="https://github.com/CihuyAkz/horizon-android-more-mods/releases/download/v0.7.8/horizon-android-dev-arm64-v8a.zip">
-                <div><div class="asset-name">horizon-android-dev-arm64-v8a.zip</div><div class="asset-info">ZIP · 36.5 MB</div></div>
-                <span class="asset-download">Download ↓</span>
-              </a>
-            </div>
-          </div>
+          <div class="release-top"><span class="tag"><span class="pulse"></span><span id="release-channel-label">Latest stable</span></span><span class="tag" id="recently-updated" hidden>Recently Updated!</span><span class="version" id="version">Loading…</span></div>
+          <div class="release-title" id="release-title">Loading releases…</div>
+          <div class="release-meta"><span id="published">Checking GitHub</span><span id="asset-count">0 files available</span></div>
+          <div class="release-body" id="release-body">Release information will appear here when GitHub responds.</div>
+          <div class="assets"><div class="assets-title">Download files</div><div id="assets-list"><div class="empty">Connecting to GitHub…</div></div></div>
           <div class="notice">Note: release files may be ZIP archives rather than APKs. Check the archive contents and the developer’s installation instructions before using them.</div>
         </div>
         <div class="channel-empty-state" id="channel-empty" hidden aria-live="polite">
-          <div class="channel-empty-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M8 3h8M10 3v5l-5.2 8.7A2.2 2.2 0 0 0 6.7 20h10.6a2.2 2.2 0 0 0 1.9-3.3L14 8V3"/>
-              <path d="M8 14h8M9.3 11h5.4"/>
-            </svg>
-          </div>
-          <span class="channel-empty-label" id="channel-empty-label"><span class="pulse"></span> PREVIEW · 0 AVAILABLE</span>
-          <h3 class="channel-empty-title" id="channel-empty-title">No previews yet</h3>
-          <p class="channel-empty-description" id="channel-empty-description">Belum ada build preview yang dipublikasikan. Kalau developer merilis build testing baru, versinya akan muncul otomatis di sini.</p>
-          <div class="channel-empty-actions">
-            <button class="empty-button primary" id="empty-switch-release" type="button">Browse stable releases</button>
-            <a class="empty-button" href="https://github.com/CihuyAkz/horizon-android-more-mods/releases" target="_blank" rel="noopener noreferrer">View GitHub Releases ↗</a>
-          </div>
+          <div class="channel-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8M10 3v5l-5.2 8.7A2.2 2.2 0 0 0 6.7 20h10.6a2.2 2.2 0 0 0 1.9-3.3L14 8V3"/><path d="M8 14h8M9.3 11h5.4"/></svg></div>
+          <span class="channel-empty-label" id="channel-empty-label"><span class="pulse"></span> PREVIEW · 0 AVAILABLE</span><h3 class="channel-empty-title" id="channel-empty-title">No previews yet</h3><p class="channel-empty-description" id="channel-empty-description">No preview builds have been published yet. New testing builds will appear here when they are released.</p>
+          <div class="channel-empty-actions"><button class="empty-button primary" id="empty-switch-release" type="button">Browse stable releases</button><a class="empty-button" href="https://github.com/CihuyAkz/horizon-android-more-mods/releases" target="_blank" rel="noopener noreferrer">View GitHub Releases ↗</a></div>
         </div>
       </article>
     </section>
 
     <section id="releases" style="padding-top:38px">
-      <div class="section-head">
-        <div>
-          <h2>Previous Versions</h2>
-          <div class="sub" id="history-subtitle">Version history for the selected channel.</div>
-        </div>
-        <a class="text-link" style="font-size:11px;color:var(--blue)" href="https://github.com/CihuyAkz/horizon-android-more-mods/releases" target="_blank" rel="noopener noreferrer">All releases ↗</a>
-      </div>
-      <div class="history" id="history-list">
-        <a class="history-item" href="https://github.com/CihuyAkz/horizon-android-more-mods/releases/tag/v0.7.7" target="_blank" rel="noopener noreferrer">
-          <div><div class="history-name">More Mods!!</div><div class="history-date">6 November 2026</div></div>
-          <span class="history-version">v0.7.7 ↗</span>
-        </a>
-      </div>
+      <div class="section-head"><div><h2>Previous Versions</h2><div class="sub" id="history-subtitle">Version history for the selected channel.</div></div><a class="text-link" style="font-size:11px;color:var(--blue)" href="https://github.com/CihuyAkz/horizon-android-more-mods/releases" target="_blank" rel="noopener noreferrer">All releases ↗</a></div>
+      <div class="history" id="history-list"><div class="empty">Loading version history…</div></div>
     </section>
 
     <section id="about" style="padding-top:38px">
-      <div class="section-head">
-        <div><h2>About the Project</h2><div class="sub">A brief overview of Starling/Horizon.</div></div>
-      </div>
-      <div class="info-grid">
-        <div class="info"><div class="info-icon">◈</div><strong>Vulkan Rendering</strong><span>Vulkan rendering mode and resolution scaling options.</span></div>
-        <div class="info"><div class="info-icon">⌖</div><strong>Touch Controls</strong><span>Customizable touchscreen control schemes.</span></div>
-        <div class="info"><div class="info-icon">◇</div><strong>Native Mods</strong><span>Sandboxed mod support using the .hmod format on 64-bit APK builds.</span></div>
-      </div>
+      <div class="section-head"><div><h2>About the Project</h2><div class="sub">A brief overview of Starling/Horizon.</div></div></div>
+      <div class="info-grid"><div class="info"><div class="info-icon">◈</div><strong>Vulkan Rendering</strong><span>Vulkan rendering mode and resolution scaling options.</span></div><div class="info"><div class="info-icon">⌖</div><strong>Touch Controls</strong><span>Customizable touchscreen control schemes.</span></div><div class="info"><div class="info-icon">◇</div><strong>Native Mods</strong><span>Sandboxed mod support using the .hmod format on 64-bit APK builds.</span></div></div>
     </section>
   </main>
 
-  <footer class="wrap">
-    <span>© <span id="year">2026</span> Starling/Horizon Download Center</span>
-    <span>Unofficial community project · Not affiliated with Mojang or Microsoft.</span>
-  </footer>
+  <footer class="wrap"><span>© <span id="year">2026</span> Starling/Horizon Download Center</span><span>Unofficial community project · Not affiliated with Mojang or Microsoft.</span></footer>
 
   <script>
     const OWNER = "CihuyAkz";
     const REPO = "horizon-android-more-mods";
     const API = `https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=100`;
-
-    const $ = (id) => document.getElementById(id);
-
+    const $ = id => document.getElementById(id);
     let activeReleaseChannel = "release";
     let allReleases = [];
     let releaseDataLoaded = false;
@@ -546,9 +106,7 @@
     }
 
     document.querySelectorAll(".channel-btn").forEach(button => {
-      button.addEventListener("click", () => {
-        selectReleaseChannel(button.dataset.channel);
-      });
+      button.addEventListener("click", () => selectReleaseChannel(button.dataset.channel));
     });
 
     $("empty-switch-release").addEventListener("click", () => {
@@ -556,10 +114,9 @@
       $("release-tab").focus();
     });
 
-    document.addEventListener("click", (event) => {
+    document.addEventListener("click", event => {
       const downloadLink = event.target.closest("#assets-list .asset");
       if (!downloadLink) return;
-
       recentlyUpdatedDismissed.add(activeReleaseChannel);
       $("recently-updated").hidden = true;
     });
@@ -568,8 +125,8 @@
     progressBar.className = "scroll-progress";
     progressBar.setAttribute("aria-hidden", "true");
     document.body.prepend(progressBar);
-
     let progressFrame = false;
+
     function updateScrollProgress() {
       if (progressFrame) return;
       progressFrame = true;
@@ -580,6 +137,7 @@
         progressFrame = false;
       });
     }
+
     window.addEventListener("scroll", updateScrollProgress, { passive: true });
     window.addEventListener("resize", updateScrollProgress);
     updateScrollProgress();
@@ -595,13 +153,11 @@
           }
         });
       }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
-
-      document.querySelectorAll(".hero > div, .hero-art, #download .section-head, .channel-switch, .release-card, #releases .section-head, #about .section-head, .info, footer")
-        .forEach((element, index) => {
-          element.classList.add("reveal");
-          element.style.setProperty("--reveal-delay", `${(index % 4) * 75}ms`);
-          revealObserver.observe(element);
-        });
+      document.querySelectorAll(".hero > div, .hero-art, .discontinued-notice, #download .section-head, .channel-switch, .release-card, #releases .section-head, #about .section-head, .info, footer").forEach((element, index) => {
+        element.classList.add("reveal");
+        element.style.setProperty("--reveal-delay", `${(index % 4) * 75}ms`);
+        revealObserver.observe(element);
+      });
     }
 
     function observeDynamicReveals(container) {
@@ -631,24 +187,21 @@
     }, { passive: true });
 
     function escapeHtml(value) {
-      return String(value ?? "").replace(/[&<>"']/g, (char) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      })[char]);
+      return String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
     }
 
     function formatDate(value) {
       if (!value) return "Date unavailable";
       const date = new Date(value);
       if (!Number.isFinite(date.getTime())) return "Date unavailable";
-      return new Intl.DateTimeFormat("id-ID", {
-        day: "numeric", month: "long", year: "numeric"
-      }).format(date);
+      return new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric" }).format(date);
     }
 
     function formatSize(bytes) {
       if (!Number.isFinite(bytes) || bytes <= 0) return "Unknown size";
       const units = ["B", "KB", "MB", "GB"];
-      let size = bytes, index = 0;
+      let size = bytes;
+      let index = 0;
       while (size >= 1024 && index < units.length - 1) {
         size /= 1024;
         index++;
@@ -663,7 +216,7 @@
         .replace(/^## (.+)$/gm, "<h2>$1</h2>")
         .replace(/^# (.+)$/gm, "<h1>$1</h1>")
         .replace(/^\s*[-*] (.+)$/gm, "<li>$1</li>")
-        .replace(/(?:<li>.*<\/li>\n?)+/g, (list) => `<ul>${list}</ul>`)
+        .replace(/(?:<li>.*<\/li>\n?)+/g, list => `<ul>${list}</ul>`)
         .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
         .replace(/\*(.+?)\*/g, "<em>$1</em>")
         .replace(/`([^`]+)`/g, "<code>$1</code>")
@@ -675,18 +228,14 @@
     function getChannelReleases() {
       return allReleases.filter(release => {
         if (release.draft) return false;
-        return activeReleaseChannel === "prerelease"
-          ? release.prerelease === true
-          : release.prerelease !== true;
+        return activeReleaseChannel === "prerelease" ? release.prerelease === true : release.prerelease !== true;
       });
     }
 
     function updateChannelCounts() {
       const releases = allReleases.filter(release => !release.draft);
-      const stableCount = releases.filter(release => !release.prerelease).length;
-      const prereleaseCount = releases.filter(release => release.prerelease).length;
-      $("release-count").textContent = stableCount;
-      $("prerelease-count").textContent = prereleaseCount;
+      $("release-count").textContent = releases.filter(release => !release.prerelease).length;
+      $("prerelease-count").textContent = releases.filter(release => release.prerelease).length;
     }
 
     function updateChannelTabs() {
@@ -695,10 +244,7 @@
         button.setAttribute("aria-selected", String(isSelected));
         button.tabIndex = isSelected ? 0 : -1;
       });
-      $("release-panel").setAttribute(
-        "aria-labelledby",
-        activeReleaseChannel === "prerelease" ? "prerelease-tab" : "release-tab"
-      );
+      $("release-panel").setAttribute("aria-labelledby", activeReleaseChannel === "prerelease" ? "prerelease-tab" : "release-tab");
     }
 
     function renderAssets(assets) {
@@ -711,10 +257,7 @@
       }
       list.innerHTML = available.map(asset => `
         <a class="asset" href="${escapeHtml(asset.browser_download_url)}" target="_blank" rel="noopener noreferrer">
-          <div>
-            <div class="asset-name">${escapeHtml(asset.name)}</div>
-            <div class="asset-info">${escapeHtml(formatSize(asset.size))} · ${Number(asset.download_count || 0).toLocaleString("id-ID")} downloads</div>
-          </div>
+          <div><div class="asset-name">${escapeHtml(asset.name)}</div><div class="asset-info">${escapeHtml(formatSize(asset.size))} · ${Number(asset.download_count || 0).toLocaleString("id-ID")} downloads</div></div>
           <span class="asset-download">Download ↓</span>
         </a>
       `).join("");
@@ -725,10 +268,7 @@
       const older = releases.slice(1);
       $("history-list").innerHTML = older.length ? older.map(release => `
         <a class="history-item" href="${escapeHtml(release.html_url)}" target="_blank" rel="noopener noreferrer">
-          <div>
-            <div class="history-name">${escapeHtml(release.name || release.tag_name)}</div>
-            <div class="history-date">${escapeHtml(formatDate(release.published_at))}</div>
-          </div>
+          <div><div class="history-name">${escapeHtml(release.name || release.tag_name)}</div><div class="history-date">${escapeHtml(formatDate(release.published_at))}</div></div>
           <span class="history-version">${escapeHtml(release.tag_name)} ↗</span>
         </a>
       `).join("") : '<div class="empty">No previous versions are available in this channel.</div>';
@@ -745,70 +285,49 @@
       if (!latest) {
         releaseContent.hidden = true;
         channelEmpty.hidden = false;
-
         const isPrerelease = activeReleaseChannel === "prerelease";
-        const emptyLabel = $("channel-empty-label");
-        const emptyTitle = $("channel-empty-title");
-        const emptyDescription = $("channel-empty-description");
         const switchButton = $("empty-switch-release");
-
         if (!releaseDataLoaded && !releaseLoadFailed) {
-          emptyLabel.innerHTML = '<span class="pulse"></span> CONNECTING TO GITHUB';
-          emptyTitle.textContent = "Checking release availability…";
-          emptyDescription.textContent = "Sedang memeriksa GitHub untuk mencari versi yang tersedia. Informasi akan muncul otomatis setelah data selesai dimuat.";
+          $("channel-empty-label").innerHTML = '<span class="pulse"></span> CONNECTING TO GITHUB';
+          $("channel-empty-title").textContent = "Checking release availability…";
+          $("channel-empty-description").textContent = "Checking GitHub for available releases. Information will appear automatically after the data loads.";
           switchButton.hidden = true;
         } else if (releaseLoadFailed && !releaseDataLoaded) {
-          emptyLabel.innerHTML = '<span class="pulse"></span> CONNECTION ISSUE';
-          emptyTitle.textContent = "Couldn't load release data";
-          emptyDescription.textContent = "GitHub belum bisa dihubungi, jadi ketersediaan " + (isPrerelease ? "preview" : "stable release") + " belum dapat dipastikan. Coba buka halaman GitHub Releases secara langsung.";
+          $("channel-empty-label").innerHTML = '<span class="pulse"></span> CONNECTION ISSUE';
+          $("channel-empty-title").textContent = "Couldn't load release data";
+          $("channel-empty-description").textContent = `GitHub could not be reached, so ${isPrerelease ? "preview" : "stable release"} availability cannot be confirmed. Open GitHub Releases directly to check.`;
           switchButton.hidden = true;
         } else if (isPrerelease) {
-          emptyLabel.innerHTML = '<span class="pulse"></span> PREVIEW · 0 AVAILABLE';
-          emptyTitle.textContent = "No previews yet";
-          emptyDescription.textContent = "Belum ada build preview yang dipublikasikan. Build testing terbaru akan muncul otomatis di sini setelah developer merilisnya.";
+          $("channel-empty-label").innerHTML = '<span class="pulse"></span> PREVIEW · 0 AVAILABLE';
+          $("channel-empty-title").textContent = "No previews yet";
+          $("channel-empty-description").textContent = "No preview builds have been published yet. New testing builds will appear here when the developer releases them.";
           switchButton.textContent = "Browse stable releases";
           switchButton.hidden = false;
         } else {
-          emptyLabel.innerHTML = '<span class="pulse"></span> RELEASE · 0 AVAILABLE';
-          emptyTitle.textContent = "No stable releases yet";
-          emptyDescription.textContent = "Belum ada stable release yang dipublikasikan untuk project ini.";
+          $("channel-empty-label").innerHTML = '<span class="pulse"></span> RELEASE · 0 AVAILABLE';
+          $("channel-empty-title").textContent = "No stable releases yet";
+          $("channel-empty-description").textContent = "No stable releases have been published for this project.";
           switchButton.hidden = true;
         }
-
-        $("history-list").innerHTML = isPrerelease
-          ? '<div class="empty">No previous preview versions are available.</div>'
-          : '<div class="empty">No previous stable versions are available.</div>';
-        $("history-subtitle").textContent = isPrerelease
-          ? "Preview version history."
-          : "Stable release version history.";
+        $("history-list").innerHTML = isPrerelease ? '<div class="empty">No previous preview versions are available.</div>' : '<div class="empty">No previous stable versions are available.</div>';
+        $("history-subtitle").textContent = isPrerelease ? "Preview version history." : "Stable release version history.";
         return;
       }
 
       releaseContent.hidden = false;
       channelEmpty.hidden = true;
-
       const publishedAt = Date.parse(latest.published_at || "");
       const releaseAge = Date.now() - publishedAt;
       const twoDays = 2 * 24 * 60 * 60 * 1000;
-
-      $("recently-updated").hidden =
-        recentlyUpdatedDismissed.has(activeReleaseChannel) ||
-        !Number.isFinite(publishedAt) ||
-        releaseAge < 0 ||
-        releaseAge >= twoDays;
-
-      $("release-channel-label").textContent = activeReleaseChannel === "prerelease"
-        ? "Latest preview"
-        : "Latest stable";
+      $("recently-updated").hidden = recentlyUpdatedDismissed.has(activeReleaseChannel) || !Number.isFinite(publishedAt) || releaseAge < 0 || releaseAge >= twoDays;
+      $("release-channel-label").textContent = activeReleaseChannel === "prerelease" ? "Latest preview" : "Latest stable";
       $("version").textContent = latest.tag_name || "Latest";
       $("release-title").textContent = latest.name || latest.tag_name || "Latest Release";
       $("published").textContent = formatDate(latest.published_at);
       $("release-body").innerHTML = markdownToSafeHtml(latest.body);
       renderAssets(latest.assets);
       renderHistory(channelReleases);
-      $("history-subtitle").textContent = activeReleaseChannel === "prerelease"
-        ? "Preview version history, separate from stable builds."
-        : "Stable release version history, separate from preview builds.";
+      $("history-subtitle").textContent = activeReleaseChannel === "prerelease" ? "Preview version history, separate from stable builds." : "Stable release version history, separate from preview builds.";
     }
 
     const RELEASE_CACHE_KEY = "horizon-android-releases-cache";
@@ -846,11 +365,8 @@
     function scheduleReleaseRefresh() {
       window.clearTimeout(releaseRefreshTimer);
       releaseRefreshTimer = window.setTimeout(() => {
-        if (document.visibilityState === "visible") {
-          loadReleases();
-        } else {
-          scheduleReleaseRefresh();
-        }
+        if (document.visibilityState === "visible") loadReleases();
+        else scheduleReleaseRefresh();
       }, RELEASE_REFRESH_INTERVAL);
     }
 
@@ -858,47 +374,31 @@
       if (releaseRequestRunning) return;
       releaseRequestRunning = true;
       lastReleaseRequest = Date.now();
-
       const status = $("sync-status");
       status.hidden = false;
       status.textContent = "Connecting to GitHub…";
       status.classList.remove("error");
       status.style.color = "";
-
       try {
         const controller = new AbortController();
         const timeout = window.setTimeout(() => controller.abort(), 15000);
         let response;
         try {
-          response = await fetch(API, {
-            headers: {
-              "Accept": "application/vnd.github+json",
-              "X-GitHub-Api-Version": "2022-11-28"
-            },
-            cache: "no-cache",
-            signal: controller.signal
-          });
+          response = await fetch(API, { headers: { "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" }, cache: "no-cache", signal: controller.signal });
         } finally {
           window.clearTimeout(timeout);
         }
-
-        if (!response.ok) {
-          throw new Error(`GitHub API returned ${response.status}`);
-        }
-
+        if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
         const releases = await response.json();
         renderReleases(releases);
         cacheReleases(releases);
-
         status.textContent = "● Connected · Up to date";
         status.style.color = "var(--green)";
         status.title = "Release information was refreshed from GitHub.";
       } catch (error) {
         status.textContent = "";
         status.hidden = true;
-        status.title = error.name === "AbortError"
-          ? "GitHub did not respond before the request timed out."
-          : error.message;
+        status.title = error.name === "AbortError" ? "GitHub did not respond before the request timed out." : error.message;
         if (!releaseDataLoaded) {
           releaseLoadFailed = true;
           renderActiveChannel();
@@ -923,14 +423,12 @@
 
     $("year").textContent = new Date().getFullYear();
     loadReleases();
-
     window.addEventListener("online", () => {
       window.clearTimeout(releaseRefreshTimer);
       loadReleases();
     });
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" &&
-          Date.now() - lastReleaseRequest >= RELEASE_REFRESH_INTERVAL) {
+      if (document.visibilityState === "visible" && Date.now() - lastReleaseRequest >= RELEASE_REFRESH_INTERVAL) {
         window.clearTimeout(releaseRefreshTimer);
         loadReleases();
       }
