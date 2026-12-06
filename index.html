@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#17122a">
   <meta name="description" content="Starling Extras — community information, downloads and release history for the unofficial Android port.">
+  <meta name="author" content="CihuyAkzYT">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjQ0IiByeD0iNyIgZmlsbD0iIzc5NTFlOCIvPjxwYXRoIGQ9Ik0zNC43IDEzLjJjLTIuNi0yLjEtNS44LTMuMS05LjQtMy4xLTcgMC0xMS41IDMuNS0xMS41IDguNiAwIDQuNSAzLjIgNi42IDEwLjQgOCA1LjEgMSA2LjYgMS44IDYuNiAzLjYgMCAxLjktMiAzLjEtNS43IDMuMS0zLjYgMC02LjgtMS4yLTkuNy0zLjdsLTMuNyA0LjVjMy41IDMuMSA4LjEgNC43IDEzLjIgNC43IDcuNCAwIDEyLjItMy41IDEyLjItOSAwLTQuOC0zLjEtNi45LTEwLjktOC40LTUuMS0xLTYuOC0xLjYtNi44LTMuMyAwLTEuNiAxLjctMi43IDQuNy0yLjcgMi45IDAgNS43LjkgOC4yIDIuN2wzLjEtNC45WiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Im0zNy4yIDUuMiAxLjggNC4yIDQuMiAxLjgtNC4yIDEuOC0xLjggNC4yLTEuOC00LjItNC4yLTEuOCA0LjItMS44IDEuOC00LjJaIiBmaWxsPSIjZmZhZTI4Ii8+PC9zdmc+">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Starling Extras">
   <meta property="og:title" content="Starling Extras — Download Center">
@@ -111,15 +113,16 @@
     }
     .brand { display: inline-flex; align-items: center; gap: 11px; min-width: max-content; font-weight: 950; letter-spacing: -.055em; }
     .brand-mark {
-      width: 39px; height: 39px; display: grid; place-items: center;
-      border: 2px solid var(--line-strong); border-radius: 2px;
+      width: 42px; height: 42px; display: grid; place-items: center; flex: 0 0 42px;
+      border: 2px solid var(--line-strong); border-radius: 3px;
       color: #fff; background: linear-gradient(145deg, #b794ff, #7449d5);
       box-shadow: inset 0 3px 0 rgba(255,255,255,.25), 4px 4px 0 var(--shadow);
-      font: 900 22px/1 "Minecraft", sans-serif;
-      text-shadow: 2px 2px 0 #46218c;
+      transition: transform .2s ease, box-shadow .2s ease;
     }
-    .brand-name { font-size: 13px; line-height: 1.05; }
-    .brand-name span { color: var(--orange); }
+    .brand-mark svg { display: block; width: 30px; height: 30px; overflow: visible; }
+    .brand:hover .brand-mark { transform: translate(-1px,-1px) rotate(-3deg); box-shadow: inset 0 3px 0 rgba(255,255,255,.25), 5px 5px 0 var(--shadow); }
+    .brand-name { display: grid; gap: 4px; font-size: 13px; line-height: 1; letter-spacing: .08em; }
+    .brand-name span { color: var(--orange); font-size: 8px; letter-spacing: .22em; }
     .nav { display: flex; align-items: center; gap: 25px; margin-left: auto; color: var(--muted); font-size: 11px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
     .nav a { padding: 9px 0; transition: color .18s ease; }
     .nav a:hover { color: var(--orange); }
@@ -133,6 +136,8 @@
     .theme-toggle { color: var(--ink); background: var(--surface); }
     .theme-toggle svg { width: 15px; height: 15px; }
     .repo-link { color: var(--ink); background: var(--surface-raised); }
+    .repo-link svg { width: 17px; height: 17px; flex: 0 0 17px; }
+    .repo-link .repo-arrow { color: var(--orange); }
     .discord-btn { color: white; background: #5865f2; border-color: #252b83; }
     .discord-btn:hover { filter: brightness(1.08); }
     .theme-toggle:hover, .repo-link:hover, .discord-btn:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--shadow); }
@@ -157,7 +162,7 @@
     h1, h2, h3 { font-family: "Minecraft", ui-sans-serif, sans-serif; }
     h1 { margin: 17px 0 13px; max-width: 500px; font-size: clamp(38px, 5.1vw, 60px); line-height: .99; letter-spacing: -.065em; text-transform: uppercase; text-wrap: balance; }
     h1 span { display: block; color: var(--purple); text-shadow: 3px 3px 0 var(--line-strong); }
-    .hero-subtitle { margin: 0 0 15px; color: var(--orange); font-size: 12px; font-weight: 950; letter-spacing: .19em; text-transform: uppercase; }
+    .hero-subtitle { margin: 0 0 8px; color: var(--orange); font-size: 12px; font-weight: 950; letter-spacing: .19em; text-transform: uppercase; }
     .lead { max-width: 470px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.85; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 24px; }
     .btn { min-height: 45px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 16px; border: 2px solid var(--line-strong); border-radius: 2px; font-size: 11px; font-weight: 950; letter-spacing: .035em; cursor: pointer; box-shadow: 4px 4px 0 var(--shadow); transition: transform .18s ease, box-shadow .18s ease, filter .18s ease; }
@@ -209,8 +214,9 @@
     .asset-download { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; color: var(--purple); font-size: 10px; font-weight: 950; text-transform: uppercase; }
     .notice { margin: 18px 0 0; padding: 10px 12px; border-left: 3px solid var(--orange); color: var(--muted); background: rgba(255,174,40,.055); font-size: 10px; line-height: 1.7; }
     .history { display: grid; gap: 9px; }
-    .history-item { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 15px 17px; border: 2px solid var(--line-strong); background: var(--surface); box-shadow: 3px 3px 0 var(--shadow); transition: transform .18s ease, border-color .18s ease; }
+    .history-item { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 15px 17px; border: 2px solid var(--line-strong); border-radius: 2px; color: var(--ink); background: var(--surface); text-align: left; font: inherit; cursor: pointer; box-shadow: 3px 3px 0 var(--shadow); transition: transform .18s ease, border-color .18s ease, background .18s ease; }
     .history-item:hover { transform: translateX(3px); border-color: var(--purple); }
+    .history-item[aria-pressed="true"] { border-color: var(--purple); background: var(--purple-soft); }
     .history-name { font-size: 11px; font-weight: 850; }
     .history-date { margin-top: 5px; color: var(--muted); font-size: 9px; }
     .history-version { flex: 0 0 auto; color: var(--orange); font-family: "Minecraft", ui-sans-serif, sans-serif; font-size: 10px; font-weight: 900; }
@@ -240,7 +246,16 @@
     .info-icon { color: var(--orange); font-size: 18px; font-weight: 900; }
     .info strong { display: block; margin: 10px 0 5px; font-size: 11px; font-weight: 950; text-transform: uppercase; }
     .info span { display: block; color: var(--muted); font-size: 10px; line-height: 1.7; }
-    footer { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 22px 0 30px; border-top: 2px solid var(--line-strong); color: var(--muted); font-size: 9px; line-height: 1.7; }
+    footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px 22px; padding: 22px 0 30px; border-top: 2px solid var(--line-strong); color: var(--muted); font-size: 9px; line-height: 1.7; }
+    .footer-copyright { display: inline-flex; align-items: center; gap: 5px; }
+    .footer-copyright strong { color: var(--ink); font-weight: 950; }
+    .creator-credit-row { display: flex; align-items: center; margin: 0 0 17px; }
+    .hero-credit-link { padding: 6px 9px; border: 1px solid var(--line); background: var(--surface-soft); box-shadow: 2px 2px 0 var(--shadow); }
+    .credit-link { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font-size: 10px; font-weight: 950; letter-spacing: .025em; transition: color .18s ease, transform .18s ease; }
+    .credit-link:hover { color: var(--orange); transform: translateY(-1px); }
+    .hero-credit-link { white-space: nowrap; }
+    .youtube-icon { display: block; width: 19px; height: 19px; flex: 0 0 19px; overflow: visible; }
+    .credit-arrow { color: var(--orange); font-size: 12px; }
     .footer-links { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 15px; }
     .footer-links a { color: var(--purple); font-weight: 850; }
     .scroll-progress { position: fixed; inset: 0 auto auto 0; z-index: 100; width: 100%; height: 4px; transform: scaleX(0); transform-origin: left center; background: linear-gradient(90deg, var(--purple), var(--orange)); pointer-events: none; }
@@ -258,8 +273,10 @@
       .wrap { width: min(100% - 28px, 560px); }
       .site-header { width: 100%; margin: 0; min-height: 68px; gap: 10px; padding-inline: 14px; }
       .brand { gap: 8px; }
-      .brand-mark { width: 34px; height: 34px; font-size: 19px; }
+      .brand-mark { width: 36px; height: 36px; flex-basis: 36px; }
+      .brand-mark svg { width: 26px; height: 26px; }
       .brand-name { font-size: 11px; }
+      .brand-name span { font-size: 7px; }
       .nav { display: none; }
       .header-actions { gap: 6px; }
       .theme-toggle, .repo-link, .discord-btn { min-height: 36px; padding: 0 9px; font-size: 10px; }
@@ -275,7 +292,8 @@
       .community-card::after { right: -45px; }
       .info-grid { grid-template-columns: 1fr; margin-bottom: 42px; }
       .info { min-height: 0; }
-      footer { flex-direction: column; align-items: flex-start; }
+      footer { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .creator-credit-row { margin-bottom: 15px; }
     }
     @media (max-width: 380px) {
       .brand-name { max-width: 94px; white-space: normal; }
@@ -287,13 +305,128 @@
       .reveal { opacity: 1 !important; transform: none !important; }
       .scroll-progress { transition: none !important; }
     }
+
+    .manage-open {
+      min-height: 39px; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 0 12px; border: 2px solid var(--line-strong); border-radius: 2px;
+      color: #fff; background: var(--purple-strong); font-size: 11px; font-weight: 900;
+      cursor: pointer; box-shadow: 3px 3px 0 var(--shadow); transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .manage-open svg { width: 18px; height: 18px; flex: 0 0 18px; }
+    .manage-open:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--shadow); }
+    .manage-title-line { display: flex; align-items: center; gap: 10px; }
+    .manage-title-icon { width: 39px; height: 39px; display: grid; place-items: center; border: 2px solid var(--line-strong); color: var(--ink); background: var(--surface-raised); box-shadow: 3px 3px 0 var(--shadow); }
+    .manage-title-icon svg { width: 27px; height: 27px; }
+    .manage-dialog { width: min(920px, calc(100% - 24px)); max-width: 920px; max-height: min(92vh, 900px); padding: 0; overflow: auto; color: var(--ink); background: var(--bg); border: 2px solid var(--line-strong); border-radius: 3px; box-shadow: 10px 10px 0 rgba(0,0,0,.35); }
+    .manage-dialog::backdrop { background: rgba(8,5,17,.78); backdrop-filter: blur(5px); }
+    .manage-shell { padding: 22px; }
+    .manage-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding-bottom: 15px; border-bottom: 1px solid var(--line); }
+    .manage-header h2 { font-size: clamp(23px, 4vw, 30px); }
+    .manage-icon-button { width: 37px; height: 37px; border: 2px solid var(--line-strong); color: var(--ink); background: var(--surface); font-size: 25px; line-height: 1; cursor: pointer; box-shadow: 3px 3px 0 var(--shadow); }
+    .manage-lock-view { max-width: 490px; margin: 36px auto 28px; text-align: center; }
+    .manage-lock-mark { width: 62px; height: 62px; display: grid; place-items: center; margin: 0 auto 18px; border: 2px solid var(--line-strong); color: var(--purple); background: var(--surface-raised); box-shadow: 4px 4px 0 var(--shadow); }
+    .manage-lock-mark svg { width: 30px; height: 30px; }
+    .manage-lock-view h3 { margin: 0 0 9px; font-size: 22px; }
+    .manage-description { margin: 0 auto 21px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .manage-description strong { color: var(--ink); }
+    .manage-form { display: grid; gap: 9px; text-align: left; }
+    .manage-form label, .manage-field label { color: var(--muted); font-size: 10px; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; }
+    .manage-form input, .manage-field input:not([type="checkbox"]):not([type="file"]), .manage-field textarea, .manage-field select {
+      width: 100%; min-height: 41px; padding: 10px 11px; border: 1px solid var(--line); border-radius: 1px;
+      color: var(--ink); background: var(--surface-soft); font: inherit; font-size: 12px; outline: none;
+    }
+    .manage-form input:focus, .manage-field input:focus, .manage-field textarea:focus, .manage-field select:focus { border-color: var(--purple); box-shadow: 0 0 0 2px var(--purple-soft); }
+    .manage-form .btn { margin-top: 5px; }
+    .manage-security-note { margin: 15px 0 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+    .manage-feedback { min-height: 16px; margin-top: 8px; color: var(--muted); font-size: 10px; line-height: 1.6; overflow-wrap: anywhere; }
+    .manage-feedback.error { color: var(--red); }
+    .manage-feedback.success { color: var(--green); }
+    .manage-workspace { padding-top: 14px; }
+    .manage-account-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: var(--muted); font-size: 10px; }
+    .manage-account-row strong { color: var(--green); }
+    .manage-text-button { padding: 5px 0; border: 0; color: var(--purple); background: transparent; font-size: 10px; font-weight: 900; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .manage-tabs { display: flex; gap: 5px; margin: 16px 0 18px; padding: 5px; border: 1px solid var(--line); background: var(--surface-soft); }
+    .manage-tabs button { flex: 1; min-height: 36px; border: 1px solid transparent; color: var(--muted); background: transparent; font-size: 10px; font-weight: 950; text-transform: uppercase; cursor: pointer; }
+    .manage-tabs button[aria-selected="true"] { border-color: var(--line-strong); color: #fff; background: var(--purple-strong); }
+    .manage-section[hidden], .manage-editor[hidden] { display: none !important; }
+    .manage-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 13px; }
+    .manage-section-heading h3 { margin: 0; font-size: 18px; }
+    .manage-section-heading p { margin: 5px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .manage-small-button { min-height: 34px; padding: 0 10px; border: 1px solid var(--line-strong); color: var(--ink); background: var(--surface-raised); font-size: 10px; font-weight: 900; cursor: pointer; white-space: nowrap; }
+    .manage-small-button.primary { color: #fff; background: var(--purple-strong); }
+    .manage-list { display: grid; gap: 8px; }
+    .manage-list-item { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 13px; border: 1px solid var(--line); background: var(--surface); }
+    .manage-list-copy { min-width: 0; }
+    .manage-list-copy strong { display: block; color: var(--ink); font-size: 11px; overflow-wrap: anywhere; }
+    .manage-list-copy span { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; line-height: 1.6; overflow-wrap: anywhere; }
+    .manage-list-actions { display: flex; flex: 0 0 auto; gap: 6px; }
+    .manage-list-actions button { min-height: 30px; padding: 0 8px; border: 1px solid var(--line); color: var(--ink); background: var(--surface-raised); font-size: 9px; font-weight: 900; cursor: pointer; }
+    .manage-list-actions button.danger { color: var(--red); }
+    .manage-muted, .manage-help { color: var(--muted); font-size: 10px; line-height: 1.7; }
+    .manage-editor { display: grid; gap: 12px; margin-top: 15px; padding: 15px; border: 2px solid var(--line-strong); background: var(--surface-soft); }
+    .manage-editor-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .manage-editor-heading h4 { margin: 0; color: var(--orange); font-size: 14px; }
+    .manage-field { display: grid; gap: 6px; }
+    .manage-field textarea { min-height: 85px; resize: vertical; }
+    .manage-field input[type="file"] { color: var(--muted); font-size: 10px; }
+    .manage-field input[type="checkbox"], .manage-check-row input { accent-color: var(--purple-strong); }
+    .manage-field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .manage-check-row { display: flex; flex-wrap: wrap; gap: 18px; }
+    .manage-check-row label { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 10px; font-weight: 800; }
+    .manage-asset-list { display: grid; gap: 6px; }
+    .manage-asset-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 9px; border: 1px solid var(--line); color: var(--muted); font-size: 9px; }
+    .manage-asset-item button { border: 0; color: var(--red); background: transparent; font-size: 9px; cursor: pointer; }
+    .manage-footer { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 9px; line-height: 1.7; }
+    .manage-footer strong { color: var(--ink); }
+    .notice-stack-item + .notice-stack-item { margin-top: 10px; }
+    .discontinued-notice[data-tone="info"] { border-color: #294d73; border-left-color: #69b8ff; background: linear-gradient(100deg, rgba(105,184,255,.13), rgba(105,184,255,.04)); }
+    .discontinued-notice[data-tone="info"] .notice-icon { color: #69b8ff; background: rgba(105,184,255,.12); border-color: rgba(105,184,255,.4); }
+    .discontinued-notice[data-tone="info"] .notice-label { color: #69b8ff; }
+    .discontinued-notice[data-tone="info"] .notice-label::before { background: #69b8ff; box-shadow: 0 0 9px rgba(105,184,255,.65); }
+    .discontinued-notice[data-tone="success"] { border-color: #285b3b; border-left-color: var(--green); background: linear-gradient(100deg, rgba(143,227,174,.13), rgba(143,227,174,.04)); }
+    .discontinued-notice[data-tone="success"] .notice-icon { color: var(--green); background: rgba(143,227,174,.12); border-color: rgba(143,227,174,.4); }
+    .discontinued-notice[data-tone="success"] .notice-label { color: var(--green); }
+    .discontinued-notice[data-tone="success"] .notice-label::before { background: var(--green); box-shadow: 0 0 9px rgba(143,227,174,.65); }
+    .showcase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .showcase-empty { grid-column: 1 / -1; display: grid; justify-items: center; padding: 35px 20px; border: 2px dashed var(--line); background: var(--surface-soft); text-align: center; }
+    .showcase-empty-icon { width: 54px; height: 54px; display: grid; place-items: center; margin-bottom: 13px; border: 2px solid var(--line-strong); color: var(--purple); background: var(--surface); box-shadow: 4px 4px 0 var(--shadow); }
+    .showcase-empty-icon svg { width: 27px; height: 27px; }
+    .showcase-empty strong { font-family: "Minecraft", ui-sans-serif, sans-serif; font-size: 15px; text-transform: uppercase; }
+    .showcase-empty span { max-width: 420px; margin-top: 7px; color: var(--muted); font-size: 10px; line-height: 1.7; }
+    .showcase-card { overflow: hidden; border: 2px solid var(--line-strong); background: var(--surface); box-shadow: 4px 4px 0 var(--shadow); }
+    .showcase-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #080511; }
+    .showcase-card-copy { padding: 13px 15px 15px; }
+    .showcase-card-copy h3 { margin: 0; font-size: 14px; }
+    .showcase-card-copy p { margin: 7px 0 0; color: var(--muted); font-size: 10px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+    @media (max-width: 760px) {
+      .manage-open { min-height: 36px; padding: 0 9px; font-size: 10px; }
+      .manage-dialog { width: calc(100% - 14px); max-height: 95vh; }
+      .manage-shell { padding: 15px; }
+      .showcase-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 470px) {
+      .manage-open span { display: none; }
+      .manage-open { width: 36px; padding: 0; }
+      .manage-open svg { width: 17px; height: 17px; }
+      .manage-field-grid { grid-template-columns: 1fr; }
+      .manage-list-item { align-items: flex-start; flex-direction: column; }
+      .manage-list-actions { align-self: flex-end; }
+      .manage-section-heading { align-items: flex-start; }
+    }
+
   </style>
 </head>
 <body>
   <header class="wrap site-header">
-    <a class="brand" href="#top" aria-label="Starling home">
-      <span class="brand-mark" aria-hidden="true">H</span>
-      <span class="brand-name">STARLING</span>
+    <a class="brand" href="#top" aria-label="Starling Extras home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M34.7 13.2c-2.6-2.1-5.8-3.1-9.4-3.1-7 0-11.5 3.5-11.5 8.6 0 4.5 3.2 6.6 10.4 8 5.1 1 6.6 1.8 6.6 3.6 0 1.9-2 3.1-5.7 3.1-3.6 0-6.8-1.2-9.7-3.7l-3.7 4.5c3.5 3.1 8.1 4.7 13.2 4.7 7.4 0 12.2-3.5 12.2-9 0-4.8-3.1-6.9-10.9-8.4-5.1-1-6.8-1.6-6.8-3.3 0-1.6 1.7-2.7 4.7-2.7 2.9 0 5.7.9 8.2 2.7l3.1-4.9Z" fill="white"/>
+          <path d="m37.2 5.2 1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8 4.2-1.8 1.8-4.2Z" fill="#FFAE28"/>
+          <path d="m9.1 9.4 1.1 2.5 2.5 1.1-2.5 1.1-1.1 2.5L8 14.1l-2.5-1.1L8 11.9l1.1-2.5Z" fill="#E6D9FF" opacity=".9"/>
+        </svg>
+      </span>
+      <span class="brand-name">STARLING<span>EXTRAS</span></span>
     </a>
     <nav class="nav" aria-label="Main navigation">
       <a href="#download">Downloads</a>
@@ -301,6 +434,15 @@
       <a href="#about">About</a>
     </nav>
     <div class="header-actions">
+      <button class="manage-open" id="manage-open" type="button" aria-haspopup="dialog" aria-controls="manage-dialog">
+<svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <path d="M5.5 4.5h14a2.5 2.5 0 0 1 2.5 2.5v14a2.5 2.5 0 0 1-2.5 2.5h-14A2.5 2.5 0 0 1 3 21V7a2.5 2.5 0 0 1 2.5-2.5Z" fill="#241a3a" stroke="currentColor" stroke-width="1.35"/>
+          <path d="M7 10h11M7 14h11M7 18h11" stroke="#e8ddff" stroke-width="1.35" stroke-linecap="square"/>
+          <path d="M10 8.5v3M15.5 12.5v3M9 16.5v3" stroke="#ffae28" stroke-width="2" stroke-linecap="square"/>
+          <path d="m21.3 2.2.95 2.75L25 5.9l-2.75.95- .95 2.75-.95-2.75L17.6 5.9l2.75-.95  .95-2.75Z" fill="#ffae28" stroke="#fff0d1" stroke-width=".55" stroke-linejoin="round"/>
+        </svg>
+        <span>Manage</span>
+      </button>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
         <span>Theme</span>
@@ -309,16 +451,19 @@
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.54 5.18A18.9 18.9 0 0 0 14.9 3.75a.07.07 0 0 0-.075.036c-.2.36-.42.83-.576 1.2a17.5 17.5 0 0 0-5.25 0 12.2 12.2 0 0 0-.59-1.2.075.075 0 0 0-.075-.036 18.85 18.85 0 0 0-4.64 1.43.067.067 0 0 0-.03.026C.8 9.02.0 12.73.4 16.4a.08.08 0 0 0 .03.055 19.05 19.05 0 0 0 5.7 2.88.076.076 0 0 0 .082-.027c.44-.6.83-1.23 1.16-1.9a.074.074 0 0 0-.04-.103 12.6 12.6 0 0 1-1.78-.85.075.075 0 0 1-.008-.124c.12-.09.24-.19.36-.287a.072.072 0 0 1 .075-.01c3.73 1.7 7.77 1.7 11.45 0a.072.072 0 0 1 .076.01c.12.1.24.2.36.29a.075.075 0 0 1-.007.123c-.57.335-1.17.62-1.79.85a.075.075 0 0 0-.04.104c.34.67.73 1.3 1.16 1.9a.076.076 0 0 0 .082.027 19 19 0 0 0 5.71-2.88.08.08 0 0 0 .03-.055c.48-4.24-.8-7.92-3.35-11.19a.06.06 0 0 0-.03-.026ZM8.02 14.1c-1.12 0-2.04-1.03-2.04-2.3s.9-2.3 2.04-2.3c1.15 0 2.06 1.04 2.04 2.3 0 1.27-.9 2.3-2.04 2.3Zm7.96 0c-1.12 0-2.04-1.03-2.04-2.3s.9-2.3 2.04-2.3c1.15 0 2.06 1.04 2.04 2.3 0 1.27-.9 2.3-2.04 2.3Z"></path></svg>
         <span>Join Discord</span>
       </a>
-      <a class="repo-link" href="https://github.com/CihuyAkz/horizon-android-more-mods" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub repository">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="repo-link" href="https://github.com/CihuyAkz/starling-extras" target="_blank" rel="noopener noreferrer" aria-label="Open Starling Extras GitHub repository">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.05c-3.1.68-3.76-1.31-3.76-1.31-.5-1.28-1.22-1.62-1.22-1.62-1-.69.08-.68.08-.68 1.1.08 1.68 1.13 1.68 1.13.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.47-.28-5.07-1.23-5.07-5.48 0-1.21.43-2.2 1.13-2.98-.11-.28-.49-1.42.11-2.95 0 0 .92-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.04-1.14 3.04-1.14.6 1.53.22 2.67.11 2.95.71.78 1.13 1.77 1.13 2.98 0 4.26-2.6 5.19-5.08 5.47.4.34.75 1.02.75 2.06V22c0 .29.2.63.76.53A11.1 11.1 0 0 0 12 .9Z"/></svg>
+        <span>GitHub</span><span class="repo-arrow" aria-hidden="true">↗</span>
+      </a>
     </div>
   </header>
 
-  <div class="wrap notice-wrap">
-    <aside class="discontinued-notice" role="status" aria-label="Temporary discontinuation notice">
+  <div class="wrap notice-wrap" id="notice-stack">
+    <aside class="discontinued-notice" role="status" aria-label="Project notice">
       <span class="notice-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
       <div class="notice-copy">
         <div class="notice-label">Temporarily discontinued</div>
-        <p class="notice-message"><strong>Starling is temporarily discontinued.</strong> Development and updates are paused for now. This is only temporary, not a permanent shutdown. Existing releases remain available below, and updates may resume in the future.</p>
+        <p class="notice-message">Starling is temporarily discontinued. Development and updates are paused for now. This is only temporary, not a permanent shutdown. Existing releases remain available below, and updates may resume in the future.</p>
       </div>
     </aside>
   </div>
@@ -329,6 +474,15 @@
         <div class="eyebrow"><span class="pulse" aria-hidden="true"></span> Community Android Port</div>
         <h1 id="hero-title">Starling</h1>
         <p class="hero-subtitle">Extras</p>
+        <div class="creator-credit-row">
+        <a class="credit-link hero-credit-link" href="https://www.youtube.com/@CihuyAkzYT" target="_blank" rel="noopener noreferrer" aria-label="YouTube channel @CihuyAkzYT">
+        <svg class="youtube-icon" viewBox="0 0 512 512" role="img" aria-label="YouTube" xmlns="http://www.w3.org/2000/svg">
+        <image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIABAMAAAAGVsnJAAAAElBMVEUAAAD////R0dH/Hh3/AQDIAQA+cZjJAAAAAXRSTlMAQObYZgAAAp1JREFUeNrt2jEBhDAQRFEsYAELWIgF/Fu5fihSJZew7yvYefUeve7NOzoBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFQHuqH0sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoABAucHZEwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVAc7FAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD0AUYPng0KAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgDzD5oNMgVAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+D5ABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADxIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADWBzgjAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMB4gNEHzh7cIgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAry7Fq9FAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAOwIYBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFQGyaoMBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAigDZs3lHBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQE+AFxh2GSguMO6AAAAABJRU5ErkJggg==" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet"/>
+        </svg>
+        <span>@CihuyAkzYT</span>
+        <span class="credit-arrow" aria-hidden="true">↗</span>
+        </a>
+        </div>
         <p class="lead">An unofficial Android port of Horizon, a Rust engine for Minecraft Java. Find available builds, explore the release history, and connect with the Starling community.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"></path></svg> Browse Downloads</a>
@@ -355,6 +509,7 @@
       </div>
       <article class="release-card" id="release-panel" role="tabpanel" aria-labelledby="release-tab">
         <div id="release-content">
+          <div id="release-view-actions" hidden><button class="empty-button" id="return-to-latest" type="button">← Back to latest version</button></div>
           <div class="release-top"><span class="tag"><span class="pulse" aria-hidden="true"></span><span id="release-channel-label">Latest stable</span></span><span class="tag" id="recently-updated" hidden>Recently updated!</span><span class="version" id="version">Loading…</span></div>
           <div class="release-title" id="release-title">Loading releases…</div>
           <div class="release-meta"><span id="published">Checking GitHub</span><span id="asset-count">0 files available</span></div>
@@ -367,18 +522,25 @@
           <span class="channel-empty-label" id="channel-empty-label"><span class="pulse" aria-hidden="true"></span> PREVIEW · 0 AVAILABLE</span>
           <h3 class="channel-empty-title" id="channel-empty-title">No previews yet</h3>
           <p class="channel-empty-description" id="channel-empty-description">No preview builds have been published yet. New testing builds will appear here when they are released.</p>
-          <div class="channel-empty-actions"><button class="empty-button primary" id="empty-switch-release" type="button">Browse stable releases</button><a class="empty-button" href="https://github.com/CihuyAkz/horizon-android-more-mods/releases" target="_blank" rel="noopener noreferrer">View GitHub Releases ↗</a></div>
+          <div class="channel-empty-actions"><button class="empty-button primary" id="empty-switch-release" type="button">Browse stable releases</button><a class="empty-button" href="https://github.com/CihuyAkz/starling-extras/releases" target="_blank" rel="noopener noreferrer">View GitHub Releases ↗</a></div>
         </div>
       </article>
     </section>
 
     <section class="section" id="releases">
-      <div class="section-head"><div><div class="section-kicker">02 / Changelog</div><h2>Previous Versions</h2><div class="sub" id="history-subtitle">Version history for the selected channel.</div></div><a href="https://github.com/CihuyAkz/horizon-android-more-mods/releases" target="_blank" rel="noopener noreferrer" class="text-link" style="font-size:10px;color:var(--purple);font-weight:900">All releases ↗</a></div>
+      <div class="section-head"><div><div class="section-kicker">02 / Changelog</div><h2>Previous Versions</h2><div class="sub" id="history-subtitle">Select a version to view its details here.</div></div></div>
       <div class="history" id="history-list"><div class="empty">Loading version history…</div></div>
     </section>
 
+    <section class="section" id="showcase">
+      <div class="section-head"><div><div class="section-kicker">03 / Watch</div><h2>Video Showcase</h2><div class="sub">Gameplay clips, feature previews and community showcases.</div></div></div>
+      <div class="showcase-grid" id="showcase-grid">
+        <div class="showcase-empty" id="showcase-empty"><div class="showcase-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><rect x="3" y="5" width="18" height="14" rx="1"></rect><path d="m10 9 5 3-5 3V9Z"></path></svg></div><strong>No videos yet</strong><span>Showcase videos will appear here when they are added.</span></div>
+      </div>
+    </section>
+
     <section class="community-card" aria-labelledby="community-title">
-      <div class="community-copy"><div class="community-kicker">03 / Meet the community</div><h2 class="community-title" id="community-title">Stay in the loop.</h2><p class="community-description">Join the Discord server for community conversations, project updates and help from other Starling users.</p></div>
+      <div class="community-copy"><div class="community-kicker">04 / Meet the community</div><h2 class="community-title" id="community-title">Stay in the loop.</h2><p class="community-description">Join the Discord server for community conversations, project updates and help from other Starling users.</p></div>
       <a class="btn btn-discord" href="https://discord.gg/4rV9Qh4UJz" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.54 5.18A18.9 18.9 0 0 0 14.9 3.75a.07.07 0 0 0-.075.036c-.2.36-.42.83-.576 1.2a17.5 17.5 0 0 0-5.25 0 12.2 12.2 0 0 0-.59-1.2.075.075 0 0 0-.075-.036 18.85 18.85 0 0 0-4.64 1.43.067.067 0 0 0-.03.026C.8 9.02.0 12.73.4 16.4a.08.08 0 0 0 .03.055 19.05 19.05 0 0 0 5.7 2.88.076.076 0 0 0 .082-.027c.44-.6.83-1.23 1.16-1.9a.074.074 0 0 0-.04-.103 12.6 12.6 0 0 1-1.78-.85.075.075 0 0 1-.008-.124c.12-.09.24-.19.36-.287a.072.072 0 0 1 .075-.01c3.73 1.7 7.77 1.7 11.45 0a.072.072 0 0 1 .076.01c.12.1.24.2.36.29a.075.075 0 0 1-.007.123c-.57.335-1.17.62-1.79.85a.075.075 0 0 0-.04.104c.34.67.73 1.3 1.16 1.9a.076.076 0 0 0 .082.027 19 19 0 0 0 5.71-2.88.08.08 0 0 0 .03-.055c.48-4.24-.8-7.92-3.35-11.19a.06.06 0 0 0-.03-.026ZM8.02 14.1c-1.12 0-2.04-1.03-2.04-2.3s.9-2.3 2.04-2.3c1.15 0 2.06 1.04 2.04 2.3 0 1.27-.9 2.3-2.04 2.3Zm7.96 0c-1.12 0-2.04-1.03-2.04-2.3s.9-2.3 2.04-2.3c1.15 0 2.06 1.04 2.04 2.3 0 1.27-.9 2.3-2.04 2.3Z"></path></svg>
         Join Discord
@@ -386,7 +548,7 @@
     </section>
 
     <section class="section" id="about">
-      <div class="section-head"><div><div class="section-kicker">04 / Project details</div><h2>About the Project</h2><div class="sub">A quick look at the features included in Starling.</div></div></div>
+      <div class="section-head"><div><div class="section-kicker">05 / Project details</div><h2>About the Project</h2><div class="sub">A quick look at the features included in Starling.</div></div></div>
       <div class="info-grid">
         <div class="info"><div class="info-icon">◇</div><strong>Built-In Mod</strong><span>Built-in mod support using the .hmod format on supported 64-bit APK builds.</span></div>
         <div class="info"><div class="info-icon">✧</div><strong>Extra Feature</strong><span>Extra options include Vulkan rendering, resolution scaling, and customizable touch controls.</span></div>
@@ -396,16 +558,102 @@
   </main>
 
   <footer class="wrap">
-    <span>© <span id="year">2026</span> Starling Download Center</span>
+    <span class="footer-copyright">© <span id="year">2026</span> <strong>Starling Extras</strong></span>
     <span class="footer-links"><a href="https://discord.gg/4rV9Qh4UJz" target="_blank" rel="noopener noreferrer">Discord ↗</a><span>Unofficial community project · Not affiliated with Mojang or Microsoft.</span></span>
   </footer>
 
+  <dialog class="manage-dialog" id="manage-dialog" aria-labelledby="manage-title">
+    <div class="manage-shell">
+      <div class="manage-header">
+        <div class="manage-title-block">
+          <div class="section-kicker">STARLING EXTRAS / CONTROL</div>
+          <div class="manage-title-line">
+            <span class="manage-title-icon" aria-hidden="true">
+              <svg viewBox="0 0 28 28" focusable="false">
+                <path d="M5.5 4.5h14a2.5 2.5 0 0 1 2.5 2.5v14a2.5 2.5 0 0 1-2.5 2.5h-14A2.5 2.5 0 0 1 3 21V7a2.5 2.5 0 0 1 2.5-2.5Z" fill="#241a3a" stroke="currentColor" stroke-width="1.35"/>
+                <path d="M7 10h11M7 14h11M7 18h11" stroke="#e8ddff" stroke-width="1.35" stroke-linecap="square"/>
+                <path d="M10 8.5v3M15.5 12.5v3M9 16.5v3" stroke="#ffae28" stroke-width="2" stroke-linecap="square"/>
+                <path d="m21.3 2.2.95 2.75L25 5.9l-2.75.95-.95 2.75-.95-2.75L17.6 5.9l2.75-.95.95-2.75Z" fill="#ffae28" stroke="#fff0d1" stroke-width=".55" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <h2 id="manage-title">Manage Panel</h2>
+          </div>
+        </div>
+        <button class="manage-icon-button" id="manage-close" type="button" aria-label="Close manage panel">×</button>
+      </div>
+      <div class="manage-lock-view" id="manage-lock-view">
+        <div class="manage-lock-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><rect x="4" y="10" width="16" height="11" rx="1"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"></path></svg></div>
+        <h3>Unlock Manage</h3>
+        <p class="manage-description">Enter a GitHub token with write access to <strong>CihuyAkz/starling-extras</strong> to manage releases, announcements and showcase videos.</p>
+        <form id="manage-token-form" class="manage-form">
+          <label for="manage-token">GitHub personal access token</label>
+          <input id="manage-token" name="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" required>
+          <button class="btn btn-primary" type="submit" id="manage-unlock-button">Verify &amp; Unlock</button>
+        </form>
+        <p class="manage-security-note">Use a fine-grained token restricted to this repository with Contents: Read and write. Your token stays in this page's memory and is never saved to browser storage or this HTML file.</p>
+        <div class="manage-feedback" id="manage-lock-feedback" role="status" aria-live="polite"></div>
+      </div>
+      <div class="manage-workspace" id="manage-workspace" hidden>
+        <div class="manage-account-row"><span>Connected as <strong id="manage-account-name"></strong></span><button class="manage-text-button" id="manage-lock-button" type="button">Lock &amp; clear token</button></div>
+        <div class="manage-tabs" role="tablist" aria-label="Manage sections">
+          <button type="button" role="tab" aria-selected="true" data-manage-tab="releases">Releases</button>
+          <button type="button" role="tab" aria-selected="false" data-manage-tab="notices">Messages</button>
+          <button type="button" role="tab" aria-selected="false" data-manage-tab="videos">Showcase</button>
+        </div>
+        <section class="manage-section" id="manage-tab-releases">
+          <div class="manage-section-heading"><div><h3>Release Manager</h3><p>Create, edit or remove GitHub releases.</p></div><button class="manage-small-button primary" id="manage-add-release" type="button">+ Add release</button></div>
+          <div class="manage-list" id="manage-release-list"><div class="manage-muted">Loading releases…</div></div>
+          <form class="manage-editor" id="manage-release-form" hidden>
+            <div class="manage-editor-heading"><h4 id="manage-release-form-title">Add release</h4><button class="manage-text-button" id="manage-cancel-release" type="button">Cancel</button></div>
+            <div class="manage-field-grid">
+              <div class="manage-field"><label for="release-tag">Tag name</label><input id="release-tag" required maxlength="100" placeholder="v1.0.0"></div>
+              <div class="manage-field"><label for="release-name-input">Release title</label><input id="release-name-input" maxlength="200" placeholder="Starling v1.0.0"></div>
+            </div>
+            <div class="manage-field"><label for="release-target">Target branch / commit (new release only)</label><input id="release-target" value="starling" maxlength="100"></div>
+            <div class="manage-field"><label for="release-body-input">Release notes / changelog</label><textarea id="release-body-input" rows="7" placeholder="What's new in this version?"></textarea></div>
+            <div class="manage-check-row"><label><input id="release-prerelease" type="checkbox"> Preview / pre-release</label><label><input id="release-draft" type="checkbox"> Save as draft</label></div>
+            <div class="manage-field"><label for="release-files">Attach files (optional)</label><input id="release-files" type="file" multiple><span class="manage-help">Selected files are uploaded as GitHub release assets after the release is saved.</span></div>
+            <div class="manage-asset-list" id="manage-release-assets"></div>
+            <button class="btn btn-primary" type="submit" id="manage-save-release">Save release</button>
+            <div class="manage-feedback" id="manage-release-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+        <section class="manage-section" id="manage-tab-notices" hidden>
+          <div class="manage-section-heading"><div><h3>Message Manager</h3><p>Show or hide notices such as temporary discontinuation announcements.</p></div><button class="manage-small-button primary" id="manage-add-notice" type="button">+ Add message</button></div>
+          <div class="manage-list" id="manage-notice-list"></div>
+          <form class="manage-editor" id="manage-notice-form" hidden>
+            <div class="manage-editor-heading"><h4 id="manage-notice-form-title">Add message</h4><button class="manage-text-button" id="manage-cancel-notice" type="button">Cancel</button></div>
+            <div class="manage-field"><label for="notice-title-input">Message heading</label><input id="notice-title-input" required maxlength="90" placeholder="Temporarily discontinued"></div>
+            <div class="manage-field"><label for="notice-message-input">Message text</label><textarea id="notice-message-input" rows="4" required maxlength="1200" placeholder="Write an update for visitors…"></textarea></div>
+            <div class="manage-field"><label for="notice-tone-input">Message style</label><select id="notice-tone-input"><option value="warning">Warning / Important</option><option value="info">Information</option><option value="success">Success / Update</option></select></div>
+            <div class="manage-check-row"><label><input id="notice-enabled-input" type="checkbox" checked> Visible on website</label></div>
+            <button class="btn btn-primary" type="submit" id="manage-save-notice">Save message</button>
+          </form>
+        </section>
+        <section class="manage-section" id="manage-tab-videos" hidden>
+          <div class="manage-section-heading"><div><h3>Showcase Manager</h3><p>Add YouTube videos to the Video Showcase section.</p></div><button class="manage-small-button primary" id="manage-add-video" type="button">+ Add video</button></div>
+          <div class="manage-list" id="manage-video-list"></div>
+          <form class="manage-editor" id="manage-video-form" hidden>
+            <div class="manage-editor-heading"><h4 id="manage-video-form-title">Add showcase video</h4><button class="manage-text-button" id="manage-cancel-video" type="button">Cancel</button></div>
+            <div class="manage-field"><label for="video-title-input">Video title</label><input id="video-title-input" required maxlength="120" placeholder="Starling gameplay showcase"></div>
+            <div class="manage-field"><label for="video-url-input">YouTube URL</label><input id="video-url-input" type="url" required placeholder="https://www.youtube.com/watch?v=…"></div>
+            <div class="manage-field"><label for="video-description-input">Description (optional)</label><textarea id="video-description-input" rows="3" maxlength="500" placeholder="A short description of this video"></textarea></div>
+            <button class="btn btn-primary" type="submit" id="manage-save-video">Save video</button>
+            <div class="manage-feedback" id="manage-video-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+        <div class="manage-footer"><span>Changes are committed to <strong>site-config.json</strong> and published by GitHub Pages.</span><div class="manage-feedback" id="manage-global-feedback" role="status" aria-live="polite"></div></div>
+      </div>
+    </div>
+  </dialog>
+
   <script>
 const OWNER = "CihuyAkz";
-    const REPO = "horizon-android-more-mods";
+    const REPO = "starling-extras";
     const API = `https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=100`;
     const $ = id => document.getElementById(id);
     let activeReleaseChannel = "release";
+    let selectedReleaseId = null;
     let allReleases = [];
     let releaseDataLoaded = false;
     let releaseLoadFailed = false;
@@ -413,6 +661,7 @@ const OWNER = "CihuyAkz";
 
     function selectReleaseChannel(channel) {
       activeReleaseChannel = channel;
+      selectedReleaseId = null;
       renderActiveChannel();
     }
 
@@ -422,6 +671,21 @@ const OWNER = "CihuyAkz";
 
     $("empty-switch-release").addEventListener("click", () => {
       selectReleaseChannel("release");
+      $("release-tab").focus();
+    });
+
+    $("history-list").addEventListener("click", event => {
+      const versionButton = event.target.closest(".history-item");
+      if (!versionButton) return;
+      selectedReleaseId = versionButton.dataset.releaseId;
+      renderActiveChannel();
+      $("download").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      $("return-to-latest").focus({ preventScroll: true });
+    });
+
+    $("return-to-latest").addEventListener("click", () => {
+      selectedReleaseId = null;
+      renderActiveChannel();
       $("release-tab").focus();
     });
 
@@ -578,10 +842,10 @@ const OWNER = "CihuyAkz";
     function renderHistory(releases) {
       const older = releases.slice(1);
       $("history-list").innerHTML = older.length ? older.map(release => `
-        <a class="history-item" href="${escapeHtml(release.html_url)}" target="_blank" rel="noopener noreferrer">
+        <button class="history-item" type="button" data-release-id="${escapeHtml(release.id ?? release.tag_name)}" aria-pressed="${String(String(release.id ?? release.tag_name) === selectedReleaseId)}">
           <div><div class="history-name">${escapeHtml(release.name || release.tag_name)}</div><div class="history-date">${escapeHtml(formatDate(release.published_at))}</div></div>
-          <span class="history-version">${escapeHtml(release.tag_name)} ↗</span>
-        </a>
+          <span class="history-version">${escapeHtml(release.tag_name)} <span aria-hidden="true">→</span></span>
+        </button>
       `).join("") : '<div class="empty">No previous versions are available in this channel.</div>';
       observeDynamicReveals($("history-list"));
     }
@@ -590,10 +854,15 @@ const OWNER = "CihuyAkz";
       updateChannelTabs();
       const channelReleases = getChannelReleases();
       const latest = channelReleases[0];
+      let selectedRelease = selectedReleaseId ? channelReleases.find(release => String(release.id ?? release.tag_name) === selectedReleaseId) : null;
+      if (!selectedRelease) selectedReleaseId = null;
+      const displayedRelease = selectedRelease || latest;
       const releaseContent = $("release-content");
       const channelEmpty = $("channel-empty");
 
       if (!latest) {
+        selectedReleaseId = null;
+        $("release-view-actions").hidden = true;
         releaseContent.hidden = true;
         channelEmpty.hidden = false;
         const isPrerelease = activeReleaseChannel === "prerelease";
@@ -627,16 +896,17 @@ const OWNER = "CihuyAkz";
 
       releaseContent.hidden = false;
       channelEmpty.hidden = true;
-      const publishedAt = Date.parse(latest.published_at || "");
+      const publishedAt = Date.parse(displayedRelease.published_at || "");
       const releaseAge = Date.now() - publishedAt;
       const twoDays = 2 * 24 * 60 * 60 * 1000;
-      $("recently-updated").hidden = recentlyUpdatedDismissed.has(activeReleaseChannel) || !Number.isFinite(publishedAt) || releaseAge < 0 || releaseAge >= twoDays;
-      $("release-channel-label").textContent = activeReleaseChannel === "prerelease" ? "Latest preview" : "Latest stable";
-      $("version").textContent = latest.tag_name || "Latest";
-      $("release-title").textContent = latest.name || latest.tag_name || "Latest Release";
-      $("published").textContent = formatDate(latest.published_at);
-      $("release-body").innerHTML = markdownToSafeHtml(latest.body);
-      renderAssets(latest.assets);
+      $("release-view-actions").hidden = !selectedRelease;
+      $("recently-updated").hidden = Boolean(selectedRelease) || recentlyUpdatedDismissed.has(activeReleaseChannel) || !Number.isFinite(publishedAt) || releaseAge < 0 || releaseAge >= twoDays;
+      $("release-channel-label").textContent = selectedRelease ? (activeReleaseChannel === "prerelease" ? "Previous preview" : "Previous stable") : (activeReleaseChannel === "prerelease" ? "Latest preview" : "Latest stable");
+      $("version").textContent = displayedRelease.tag_name || "Latest";
+      $("release-title").textContent = displayedRelease.name || displayedRelease.tag_name || "Release";
+      $("published").textContent = formatDate(displayedRelease.published_at);
+      $("release-body").innerHTML = markdownToSafeHtml(displayedRelease.body);
+      renderAssets(displayedRelease.assets);
       renderHistory(channelReleases);
       $("history-subtitle").textContent = activeReleaseChannel === "prerelease" ? "Preview version history, separate from stable builds." : "Stable release version history, separate from preview builds.";
     }
@@ -744,6 +1014,728 @@ const OWNER = "CihuyAkz";
         loadReleases();
       }
     });
+  </script>
+  <script>
+    (() => {
+      const SITE_CONFIG_PATH = "site-config.json";
+      const SITE_REPO = "starling-extras";
+      const defaultConfig = {
+        notices: [{ id: "default-discontinued", title: "Temporarily discontinued", message: "Starling is temporarily discontinued. Development and updates are paused for now. This is only temporary, not a permanent shutdown. Existing releases remain available below, and updates may resume in the future.", tone: "warning", enabled: true }],
+        videos: []
+      };
+      let siteConfig = structuredClone(defaultConfig);
+      let managerToken = "";
+      let managerUser = null;
+      const SITE_BRANCH = "Website";
+      let siteBranch = SITE_BRANCH;
+      let releaseTargetBranch = "starling";
+      let configSha = null;
+      let managerReleases = [];
+      let editingReleaseId = null;
+      let editingNoticeId = null;
+      let editingVideoId = null;
+
+      const el = id => document.getElementById(id);
+      const dialog = el("manage-dialog");
+      const noticeStack = el("notice-stack");
+
+      function cloneDefaultConfig() {
+        return JSON.parse(JSON.stringify(defaultConfig));
+      }
+
+      function safeConfig(value) {
+        const result = cloneDefaultConfig();
+        if (!value || typeof value !== "object") return result;
+        if (Array.isArray(value.notices)) {
+          result.notices = value.notices.filter(item => item && typeof item === "object").map((item, index) => ({
+            id: String(item.id || `notice-${index + 1}`).slice(0, 100),
+            title: String(item.title || "Notice").slice(0, 90),
+            message: String(item.message || "").slice(0, 1200),
+            tone: ["warning", "info", "success"].includes(item.tone) ? item.tone : "warning",
+            enabled: item.enabled !== false
+          }));
+        }
+        if (Array.isArray(value.videos)) {
+          result.videos = value.videos.filter(item => item && typeof item === "object").map((item, index) => ({
+            id: String(item.id || `video-${index + 1}`).slice(0, 100),
+            title: String(item.title || "Showcase video").slice(0, 120),
+            videoId: String(item.videoId || "").slice(0, 11),
+            description: String(item.description || "").slice(0, 500)
+          })).filter(item => /^[a-zA-Z0-9_-]{11}$/.test(item.videoId));
+        }
+        return result;
+      }
+
+      function makeId(prefix) {
+        const value = window.crypto && typeof window.crypto.randomUUID === "function" ? window.crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+        return `${prefix}-${value}`;
+      }
+
+      function setFeedback(id, message, type = "") {
+        const target = el(id);
+        if (!target) return;
+        target.textContent = message;
+        target.classList.toggle("error", type === "error");
+        target.classList.toggle("success", type === "success");
+      }
+
+      function createSvgIcon(tone) {
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "1.8");
+        svg.setAttribute("stroke-linecap", "square");
+        const path = document.createElementNS(ns, "path");
+        path.setAttribute("d", tone === "success" ? "m5 12 4 4L19 6" : tone === "info" ? "M12 11v6m0-10h.01" : "M12 7v5l3 2");
+        svg.append(path);
+        if (tone === "warning") {
+          const circle = document.createElementNS(ns, "circle");
+          circle.setAttribute("cx", "12");
+          circle.setAttribute("cy", "12");
+          circle.setAttribute("r", "9");
+          svg.prepend(circle);
+        } else if (tone === "info") {
+          const circle = document.createElementNS(ns, "circle");
+          circle.setAttribute("cx", "12");
+          circle.setAttribute("cy", "12");
+          circle.setAttribute("r", "9");
+          svg.prepend(circle);
+        }
+        return svg;
+      }
+
+      function renderNotices() {
+        const visible = siteConfig.notices.filter(item => item.enabled);
+        noticeStack.replaceChildren();
+        if (!visible.length) {
+          noticeStack.hidden = true;
+          return;
+        }
+        noticeStack.hidden = false;
+        visible.forEach(item => {
+          const aside = document.createElement("aside");
+          aside.className = "discontinued-notice notice-stack-item";
+          aside.dataset.tone = item.tone;
+          aside.setAttribute("role", "status");
+          aside.setAttribute("aria-label", item.title);
+          const icon = document.createElement("span");
+          icon.className = "notice-icon";
+          icon.setAttribute("aria-hidden", "true");
+          icon.append(createSvgIcon(item.tone));
+          const copy = document.createElement("div");
+          copy.className = "notice-copy";
+          const label = document.createElement("div");
+          label.className = "notice-label";
+          label.textContent = item.title;
+          const message = document.createElement("p");
+          message.className = "notice-message";
+          message.textContent = item.message;
+          copy.append(label, message);
+          aside.append(icon, copy);
+          noticeStack.append(aside);
+        });
+      }
+
+      function renderShowcase() {
+        const grid = el("showcase-grid");
+        grid.replaceChildren();
+        if (!siteConfig.videos.length) {
+          const empty = document.createElement("div");
+          empty.className = "showcase-empty";
+          const icon = document.createElement("div");
+          icon.className = "showcase-empty-icon";
+          icon.setAttribute("aria-hidden", "true");
+          icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><rect x="3" y="5" width="18" height="14" rx="1"></rect><path d="m10 9 5 3-5 3V9Z"></path></svg>';
+          const title = document.createElement("strong");
+          title.textContent = "No videos yet";
+          const description = document.createElement("span");
+          description.textContent = "Showcase videos will appear here when they are added.";
+          empty.append(icon, title, description);
+          grid.append(empty);
+          return;
+        }
+        siteConfig.videos.forEach(video => {
+          const card = document.createElement("article");
+          card.className = "showcase-card";
+          const frame = document.createElement("iframe");
+          frame.className = "showcase-frame";
+          frame.src = `https://www.youtube-nocookie.com/embed/${video.videoId}`;
+          frame.title = video.title;
+          frame.loading = "lazy";
+          frame.referrerPolicy = "strict-origin-when-cross-origin";
+          frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+          frame.allowFullscreen = true;
+          const copy = document.createElement("div");
+          copy.className = "showcase-card-copy";
+          const title = document.createElement("h3");
+          title.textContent = video.title;
+          copy.append(title);
+          if (video.description) {
+            const description = document.createElement("p");
+            description.textContent = video.description;
+            copy.append(description);
+          }
+          card.append(frame, copy);
+          grid.append(card);
+        });
+      }
+
+      function applySiteConfig() {
+        renderNotices();
+        renderShowcase();
+      }
+
+      async function loadPublicConfig() {
+        try {
+          const response = await fetch(new URL(SITE_CONFIG_PATH, document.baseURI), { cache: "no-store" });
+          if (!response.ok) return;
+          siteConfig = safeConfig(await response.json());
+          applySiteConfig();
+        } catch (error) {
+          console.warn("Site settings are not available yet:", error);
+        }
+      }
+
+      function tokenHeaders(token = managerToken) {
+        return {
+          "Accept": "application/vnd.github+json",
+          "Authorization": `Bearer ${token}`,
+          "X-GitHub-Api-Version": "2022-11-28"
+        };
+      }
+
+      async function githubRequest(path, options = {}) {
+        const response = await fetch(`https://api.github.com${path}`, {
+          ...options,
+          headers: { ...tokenHeaders(), ...(options.headers || {}) }
+        });
+        if (response.status === 204) return null;
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          const detail = payload.message || `GitHub API returned ${response.status}`;
+          throw new Error(`${detail} (HTTP ${response.status})`);
+        }
+        return payload;
+      }
+
+      function decodeBase64Utf8(value) {
+        const binary = atob(value.replace(/\s/g, ""));
+        const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
+        return new TextDecoder().decode(bytes);
+      }
+
+      function encodeBase64Utf8(value) {
+        const bytes = new TextEncoder().encode(value);
+        let binary = "";
+        bytes.forEach(byte => { binary += String.fromCharCode(byte); });
+        return btoa(binary);
+      }
+
+      async function readRemoteConfig() {
+        try {
+          const file = await githubRequest(`/repos/${OWNER}/${SITE_REPO}/contents/${SITE_CONFIG_PATH}?ref=${encodeURIComponent(siteBranch)}`);
+          configSha = file.sha;
+          siteConfig = safeConfig(JSON.parse(decodeBase64Utf8(file.content)));
+        } catch (error) {
+          if (String(error.message).includes("404")) {
+            configSha = null;
+            siteConfig = safeConfig(siteConfig);
+          } else {
+            throw error;
+          }
+        }
+        applySiteConfig();
+        renderNoticeManager();
+        renderVideoManager();
+      }
+
+      async function saveRemoteConfig(message) {
+        const payload = {
+          message,
+          content: encodeBase64Utf8(JSON.stringify(siteConfig, null, 2)),
+          branch: siteBranch
+        };
+        if (configSha) payload.sha = configSha;
+        const saved = await githubRequest(`/repos/${OWNER}/${SITE_REPO}/contents/${SITE_CONFIG_PATH}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        configSha = saved.content && saved.content.sha ? saved.content.sha : configSha;
+        applySiteConfig();
+        setFeedback("manage-global-feedback", "Saved to GitHub. GitHub Pages will publish the updated settings after its deployment completes.", "success");
+      }
+
+      async function unlockManager(event) {
+        event.preventDefault();
+        const input = el("manage-token");
+        const button = el("manage-unlock-button");
+        const token = input.value.trim();
+        if (!token) return;
+        button.disabled = true;
+        button.textContent = "Checking token…";
+        setFeedback("manage-lock-feedback", "Verifying GitHub account and repository access…");
+        managerToken = token;
+        try {
+          const user = await githubRequest("/user");
+          const repo = await githubRequest(`/repos/${OWNER}/${SITE_REPO}`);
+          if (!repo.permissions || repo.permissions.push !== true) {
+            throw new Error("This GitHub account does not have push access to CihuyAkz/starling-extras.");
+          }
+          managerUser = user;
+          siteBranch = SITE_BRANCH;
+          releaseTargetBranch = repo.default_branch || "starling";
+          el("manage-account-name").textContent = user.login;
+          el("manage-lock-view").hidden = true;
+          el("manage-workspace").hidden = false;
+          setFeedback("manage-lock-feedback", "");
+          await Promise.all([readRemoteConfig(), loadManageReleases()]);
+          switchManageTab("releases");
+        } catch (error) {
+          managerToken = "";
+          managerUser = null;
+          input.value = "";
+          setFeedback("manage-lock-feedback", error.message, "error");
+        } finally {
+          button.disabled = false;
+          button.textContent = "Verify & Unlock";
+        }
+      }
+
+      function lockManager() {
+        managerToken = "";
+        managerUser = null;
+        managerReleases = [];
+        configSha = null;
+        editingReleaseId = null;
+        editingNoticeId = null;
+        editingVideoId = null;
+        el("manage-token").value = "";
+        el("manage-token-form").reset();
+        el("manage-workspace").hidden = true;
+        el("manage-lock-view").hidden = false;
+        el("manage-release-form").hidden = true;
+        el("manage-notice-form").hidden = true;
+        el("manage-video-form").hidden = true;
+        setFeedback("manage-lock-feedback", "");
+        setFeedback("manage-global-feedback", "");
+      }
+
+      function switchManageTab(name) {
+        document.querySelectorAll("[data-manage-tab]").forEach(button => {
+          const active = button.dataset.manageTab === name;
+          button.setAttribute("aria-selected", String(active));
+        });
+        ["releases", "notices", "videos"].forEach(tab => {
+          el(`manage-tab-${tab}`).hidden = tab !== name;
+        });
+      }
+
+      async function loadManageReleases() {
+        const releases = await githubRequest(`/repos/${OWNER}/${SITE_REPO}/releases?per_page=100`);
+        managerReleases = Array.isArray(releases) ? releases : [];
+        renderReleaseManager();
+        const publicReleases = managerReleases.filter(release => !release.draft);
+        renderReleases(publicReleases);
+        cacheReleases(publicReleases);
+      }
+
+      function actionButton(label, action, value, danger = false) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.dataset.action = action;
+        button.dataset.value = String(value);
+        if (danger) button.classList.add("danger");
+        return button;
+      }
+
+      function renderReleaseManager() {
+        const list = el("manage-release-list");
+        list.replaceChildren();
+        if (!managerReleases.length) {
+          const empty = document.createElement("div");
+          empty.className = "manage-muted";
+          empty.textContent = "No releases found. Add your first release using the button above.";
+          list.append(empty);
+          return;
+        }
+        managerReleases.forEach(release => {
+          const row = document.createElement("div");
+          row.className = "manage-list-item";
+          const copy = document.createElement("div");
+          copy.className = "manage-list-copy";
+          const title = document.createElement("strong");
+          title.textContent = `${release.name || release.tag_name} · ${release.tag_name}`;
+          const details = document.createElement("span");
+          details.textContent = `${release.draft ? "Draft" : release.prerelease ? "Preview" : "Published"} · ${(release.assets || []).length} asset(s) · ${formatDateSafe(release.published_at || release.created_at)}`;
+          copy.append(title, details);
+          const actions = document.createElement("div");
+          actions.className = "manage-list-actions";
+          actions.append(actionButton("Edit", "edit-release", release.id), actionButton("Delete", "delete-release", release.id, true));
+          row.append(copy, actions);
+          list.append(row);
+        });
+      }
+
+      function formatDateSafe(value) {
+        const date = new Date(value || "");
+        return Number.isNaN(date.getTime()) ? "Date unavailable" : date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+      }
+
+      function openReleaseEditor(release = null) {
+        editingReleaseId = release ? String(release.id) : null;
+        el("manage-release-form-title").textContent = release ? `Edit ${release.tag_name}` : "Add release";
+        el("release-tag").value = release ? release.tag_name || "" : "";
+        el("release-name-input").value = release ? release.name || "" : "";
+        el("release-target").value = release && release.target_commitish ? release.target_commitish : releaseTargetBranch;
+        el("release-target").disabled = Boolean(release);
+        el("release-body-input").value = release ? release.body || "" : "";
+        el("release-prerelease").checked = Boolean(release && release.prerelease);
+        el("release-draft").checked = Boolean(release && release.draft);
+        el("release-files").value = "";
+        el("manage-release-assets").replaceChildren();
+        if (release && Array.isArray(release.assets) && release.assets.length) {
+          release.assets.forEach(asset => {
+            const row = document.createElement("div");
+            row.className = "manage-asset-item";
+            const name = document.createElement("span");
+            name.textContent = `${asset.name} (${formatBytes(asset.size)})`;
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.textContent = "Remove asset";
+            remove.addEventListener("click", () => removeReleaseAsset(asset.id, release.id));
+            row.append(name, remove);
+            el("manage-release-assets").append(row);
+          });
+        }
+        el("manage-release-form").hidden = false;
+        setFeedback("manage-release-feedback", "");
+        el("manage-release-form").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function formatBytes(bytes) {
+        if (!Number.isFinite(bytes)) return "size unknown";
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+      }
+
+      async function uploadReleaseFiles(release, files) {
+        for (const file of files) {
+          const uploadUrl = String(release.upload_url || "").replace(/\{\?.*$/, "");
+          if (!uploadUrl) throw new Error("GitHub did not return an asset upload URL.");
+          const url = new URL(uploadUrl);
+          url.searchParams.set("name", file.name);
+          const response = await fetch(url, {
+            method: "POST",
+            headers: { ...tokenHeaders(), "Content-Type": file.type || "application/octet-stream" },
+            body: file
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(`Could not upload ${file.name}: ${result.message || response.status}`);
+        }
+      }
+
+      async function saveRelease(event) {
+        event.preventDefault();
+        const button = el("manage-save-release");
+        const files = Array.from(el("release-files").files || []);
+        const tag = el("release-tag").value.trim();
+        if (!tag) return;
+        button.disabled = true;
+        button.textContent = "Saving…";
+        try {
+          const payload = {
+            tag_name: tag,
+            name: el("release-name-input").value.trim() || tag,
+            body: el("release-body-input").value,
+            draft: el("release-draft").checked,
+            prerelease: el("release-prerelease").checked
+          };
+          let release;
+          if (editingReleaseId) {
+            release = await githubRequest(`/repos/${OWNER}/${SITE_REPO}/releases/${editingReleaseId}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+          } else {
+            payload.target_commitish = el("release-target").value.trim() || releaseTargetBranch;
+            release = await githubRequest(`/repos/${OWNER}/${SITE_REPO}/releases`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+          }
+          if (files.length) {
+            setFeedback("manage-release-feedback", `Uploading ${files.length} file(s)…`);
+            await uploadReleaseFiles(release, files);
+          }
+          el("manage-release-form").hidden = true;
+          await loadManageReleases();
+          await loadReleases();
+          setFeedback("manage-global-feedback", `Release ${release.tag_name} saved successfully.`, "success");
+        } catch (error) {
+          setFeedback("manage-release-feedback", error.message, "error");
+        } finally {
+          button.disabled = false;
+          button.textContent = "Save release";
+        }
+      }
+
+      async function deleteRelease(id) {
+        const release = managerReleases.find(item => String(item.id) === String(id));
+        if (!release) return;
+        if (!window.confirm(`Delete release ${release.tag_name}? This removes the GitHub release, but does not delete its Git tag.`)) return;
+        try {
+          await githubRequest(`/repos/${OWNER}/${SITE_REPO}/releases/${id}`, { method: "DELETE" });
+          el("manage-release-form").hidden = true;
+          await loadManageReleases();
+          await loadReleases();
+          setFeedback("manage-global-feedback", `Release ${release.tag_name} deleted.`, "success");
+        } catch (error) {
+          setFeedback("manage-global-feedback", error.message, "error");
+        }
+      }
+
+      async function removeReleaseAsset(assetId, releaseId) {
+        if (!window.confirm("Remove this release asset?")) return;
+        try {
+          await githubRequest(`/repos/${OWNER}/${SITE_REPO}/releases/assets/${assetId}`, { method: "DELETE" });
+          await loadManageReleases();
+          const updated = managerReleases.find(item => String(item.id) === String(releaseId));
+          if (updated) openReleaseEditor(updated);
+        } catch (error) {
+          setFeedback("manage-release-feedback", error.message, "error");
+        }
+      }
+
+      function renderNoticeManager() {
+        const list = el("manage-notice-list");
+        list.replaceChildren();
+        if (!siteConfig.notices.length) {
+          const empty = document.createElement("div");
+          empty.className = "manage-muted";
+          empty.textContent = "No messages yet. Add an announcement to display it above the page content.";
+          list.append(empty);
+          return;
+        }
+        siteConfig.notices.forEach(notice => {
+          const row = document.createElement("div");
+          row.className = "manage-list-item";
+          const copy = document.createElement("div");
+          copy.className = "manage-list-copy";
+          const title = document.createElement("strong");
+          title.textContent = notice.title;
+          const detail = document.createElement("span");
+          detail.textContent = `${notice.enabled ? "Visible" : "Hidden"} · ${notice.tone} · ${notice.message}`;
+          copy.append(title, detail);
+          const actions = document.createElement("div");
+          actions.className = "manage-list-actions";
+          actions.append(actionButton("Edit", "edit-notice", notice.id), actionButton("Delete", "delete-notice", notice.id, true));
+          row.append(copy, actions);
+          list.append(row);
+        });
+      }
+
+      function openNoticeEditor(notice = null) {
+        editingNoticeId = notice ? notice.id : null;
+        el("manage-notice-form-title").textContent = notice ? "Edit message" : "Add message";
+        el("notice-title-input").value = notice ? notice.title : "";
+        el("notice-message-input").value = notice ? notice.message : "";
+        el("notice-tone-input").value = notice ? notice.tone : "warning";
+        el("notice-enabled-input").checked = notice ? notice.enabled : true;
+        el("manage-notice-form").hidden = false;
+        el("manage-notice-form").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      async function saveNotice(event) {
+        event.preventDefault();
+        const item = {
+          id: editingNoticeId || makeId("notice"),
+          title: el("notice-title-input").value.trim(),
+          message: el("notice-message-input").value.trim(),
+          tone: el("notice-tone-input").value,
+          enabled: el("notice-enabled-input").checked
+        };
+        if (!item.title || !item.message) return;
+        const previousNotices = siteConfig.notices.map(value => ({ ...value }));
+        const previous = editingNoticeId ? siteConfig.notices.findIndex(value => value.id === editingNoticeId) : -1;
+        if (previous >= 0) siteConfig.notices[previous] = item;
+        else siteConfig.notices.push(item);
+        try {
+          await saveRemoteConfig("Update Starling Extras messages");
+          renderNoticeManager();
+          el("manage-notice-form").hidden = true;
+          editingNoticeId = null;
+        } catch (error) {
+          siteConfig.notices = previousNotices;
+          renderNotices();
+          renderNoticeManager();
+          setFeedback("manage-global-feedback", error.message, "error");
+        }
+      }
+
+      async function deleteNotice(id) {
+        const item = siteConfig.notices.find(value => value.id === id);
+        if (!item || !window.confirm(`Delete message "${item.title}"?`)) return;
+        const old = siteConfig.notices;
+        siteConfig.notices = old.filter(value => value.id !== id);
+        try {
+          await saveRemoteConfig("Remove Starling Extras message");
+          renderNoticeManager();
+        } catch (error) {
+          siteConfig.notices = old;
+          renderNotices();
+          setFeedback("manage-global-feedback", error.message, "error");
+        }
+      }
+
+      function parseYouTubeId(value) {
+        try {
+          const url = new URL(value.trim());
+          const host = url.hostname.toLowerCase().replace(/^www\./, "").replace(/^m\./, "");
+          if (host === "youtu.be") return url.pathname.split("/").filter(Boolean)[0] || "";
+          if (host !== "youtube.com" && host !== "youtube-nocookie.com") return "";
+          if (url.pathname === "/watch") return url.searchParams.get("v") || "";
+          const parts = url.pathname.split("/").filter(Boolean);
+          if (["embed", "shorts", "live"].includes(parts[0])) return parts[1] || "";
+          return "";
+        } catch {
+          return "";
+        }
+      }
+
+      function renderVideoManager() {
+        const list = el("manage-video-list");
+        list.replaceChildren();
+        if (!siteConfig.videos.length) {
+          const empty = document.createElement("div");
+          empty.className = "manage-muted";
+          empty.textContent = "Showcase is currently empty. Add a YouTube video to make it appear on the website.";
+          list.append(empty);
+          return;
+        }
+        siteConfig.videos.forEach(video => {
+          const row = document.createElement("div");
+          row.className = "manage-list-item";
+          const copy = document.createElement("div");
+          copy.className = "manage-list-copy";
+          const title = document.createElement("strong");
+          title.textContent = video.title;
+          const detail = document.createElement("span");
+          detail.textContent = `https://youtu.be/${video.videoId}${video.description ? ` · ${video.description}` : ""}`;
+          copy.append(title, detail);
+          const actions = document.createElement("div");
+          actions.className = "manage-list-actions";
+          actions.append(actionButton("Edit", "edit-video", video.id), actionButton("Delete", "delete-video", video.id, true));
+          row.append(copy, actions);
+          list.append(row);
+        });
+      }
+
+      function openVideoEditor(video = null) {
+        editingVideoId = video ? video.id : null;
+        el("manage-video-form-title").textContent = video ? "Edit showcase video" : "Add showcase video";
+        el("video-title-input").value = video ? video.title : "";
+        el("video-url-input").value = video ? `https://youtu.be/${video.videoId}` : "";
+        el("video-description-input").value = video ? video.description : "";
+        el("manage-video-form").hidden = false;
+        setFeedback("manage-video-feedback", "");
+        el("manage-video-form").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      async function saveVideo(event) {
+        event.preventDefault();
+        const videoId = parseYouTubeId(el("video-url-input").value);
+        if (!/^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+          setFeedback("manage-video-feedback", "Enter a valid YouTube video link (watch, youtu.be, shorts or live URL).", "error");
+          return;
+        }
+        const item = {
+          id: editingVideoId || makeId("video"),
+          title: el("video-title-input").value.trim(),
+          videoId,
+          description: el("video-description-input").value.trim()
+        };
+        if (!item.title) return;
+        const previousVideos = siteConfig.videos.map(value => ({ ...value }));
+        const previous = editingVideoId ? siteConfig.videos.findIndex(value => value.id === editingVideoId) : -1;
+        if (previous >= 0) siteConfig.videos[previous] = item;
+        else siteConfig.videos.push(item);
+        try {
+          await saveRemoteConfig("Update Starling Extras video showcase");
+          renderVideoManager();
+          el("manage-video-form").hidden = true;
+          editingVideoId = null;
+        } catch (error) {
+          siteConfig.videos = previousVideos;
+          renderShowcase();
+          renderVideoManager();
+          setFeedback("manage-video-feedback", error.message, "error");
+        }
+      }
+
+      async function deleteVideo(id) {
+        const item = siteConfig.videos.find(value => value.id === id);
+        if (!item || !window.confirm(`Remove showcase video "${item.title}"?`)) return;
+        const old = siteConfig.videos;
+        siteConfig.videos = old.filter(value => value.id !== id);
+        try {
+          await saveRemoteConfig("Remove Starling Extras showcase video");
+          renderVideoManager();
+        } catch (error) {
+          siteConfig.videos = old;
+          renderShowcase();
+          setFeedback("manage-global-feedback", error.message, "error");
+        }
+      }
+
+      el("manage-open").addEventListener("click", () => {
+        if (typeof dialog.showModal === "function") dialog.showModal();
+        else dialog.setAttribute("open", "");
+        if (!managerToken) el("manage-token").focus();
+      });
+      el("manage-close").addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", event => {
+        if (event.target === dialog) dialog.close();
+      });
+      el("manage-token-form").addEventListener("submit", unlockManager);
+      el("manage-lock-button").addEventListener("click", lockManager);
+      el("manage-release-form").addEventListener("submit", saveRelease);
+      el("manage-notice-form").addEventListener("submit", saveNotice);
+      el("manage-video-form").addEventListener("submit", saveVideo);
+      document.querySelectorAll("[data-manage-tab]").forEach(button => button.addEventListener("click", () => switchManageTab(button.dataset.manageTab)));
+      el("manage-add-release").addEventListener("click", () => openReleaseEditor());
+      el("manage-cancel-release").addEventListener("click", () => { el("manage-release-form").hidden = true; editingReleaseId = null; });
+      el("manage-add-notice").addEventListener("click", () => openNoticeEditor());
+      el("manage-cancel-notice").addEventListener("click", () => { el("manage-notice-form").hidden = true; editingNoticeId = null; });
+      el("manage-add-video").addEventListener("click", () => openVideoEditor());
+      el("manage-cancel-video").addEventListener("click", () => { el("manage-video-form").hidden = true; editingVideoId = null; });
+
+      el("manage-release-list").addEventListener("click", event => {
+        const button = event.target.closest("button[data-action]");
+        if (!button) return;
+        if (button.dataset.action === "edit-release") {
+          const release = managerReleases.find(item => String(item.id) === button.dataset.value);
+          if (release) openReleaseEditor(release);
+        } else if (button.dataset.action === "delete-release") {
+          deleteRelease(button.dataset.value);
+        }
+      });
+      el("manage-notice-list").addEventListener("click", event => {
+        const button = event.target.closest("button[data-action]");
+        if (!button) return;
+        const item = siteConfig.notices.find(value => value.id === button.dataset.value);
+        if (button.dataset.action === "edit-notice" && item) openNoticeEditor(item);
+        if (button.dataset.action === "delete-notice") deleteNotice(button.dataset.value);
+      });
+      el("manage-video-list").addEventListener("click", event => {
+        const button = event.target.closest("button[data-action]");
+        if (!button) return;
+        const item = siteConfig.videos.find(value => value.id === button.dataset.value);
+        if (button.dataset.action === "edit-video" && item) openVideoEditor(item);
+        if (button.dataset.action === "delete-video") deleteVideo(button.dataset.value);
+      });
+
+      window.addEventListener("pagehide", () => { managerToken = ""; managerUser = null; });
+      loadPublicConfig();
+    })();
   </script>
   <script>
     (() => {
