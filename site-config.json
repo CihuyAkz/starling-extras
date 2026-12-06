@@ -1,0 +1,12 @@
+{
+  "notices": [
+    {
+      "id": "default-discontinued",
+      "title": "Temporarily discontinued",
+      "message": "Starling is temporarily discontinued. Development and updates are paused for now. This is only temporary, not a permanent shutdown. Existing releases remain available below, and updates may resume in the future.",
+      "tone": "warning",
+      "enabled": false
+    }
+  ],
+  "videos": []
+}
