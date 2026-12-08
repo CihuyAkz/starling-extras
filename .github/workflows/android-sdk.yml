@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       mods:
-        description: Ids of the Horizon catalog's native mods to build beside the APK, separated by spaces
+        description: Ids of the Sunrise catalog's native mods to build beside the APK, separated by spaces
         required: false
         default: accelerateddecay cloudglass
       profile:
@@ -93,7 +93,6 @@ jobs:
   # The Preview APK with the game and the mod API as libraries of their own (tools/android_native_sdk.py), and
   # catalog native mods built beside it as libraries the game loads from its native-libs folder (android_lib.rs).
   apk:
-    environment: preview
     runs-on: ubuntu-latest
     timeout-minutes: 150
     permissions:
@@ -103,11 +102,6 @@ jobs:
       PROFILE: ${{ inputs.profile || 'quick' }}
     steps:
       - uses: actions/checkout@v4
-      - name: Restore the original Android signing key cache
-        uses: actions/cache/restore@v4
-        with:
-          path: .local/android/debug.keystore
-          key: horizon-android-signing-${{ github.repository_id }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -115,22 +109,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - name: Reuse the original Android signing key when present
-        id: original_signing
-        shell: bash
-        run: |
-          KEYSTORE=.local/android/debug.keystore
-          if [[ ! -s "$KEYSTORE" ]]; then
-            echo "available=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          keytool -list -keystore "$KEYSTORE" -storepass android -alias androiddebugkey > /dev/null
-          chmod 600 "$KEYSTORE"
-          echo "available=true" >> "$GITHUB_OUTPUT"
-          echo "HORIZON_ANDROID_KEYSTORE=$GITHUB_WORKSPACE/$KEYSTORE" >> "$GITHUB_ENV"
-          echo "HORIZON_ANDROID_KEY_ALIAS=androiddebugkey" >> "$GITHUB_ENV"
-          echo "HORIZON_ANDROID_STORE_PASSWORD=android" >> "$GITHUB_ENV"
-          echo "HORIZON_ANDROID_KEY_PASSWORD=android" >> "$GITHUB_ENV"
       - name: Install the build-tools, platform and NDK build_apk.py pins
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
@@ -144,34 +122,23 @@ jobs:
         with:
           shared-key: android-dylib-arm64-v8a
           save-if: ${{ github.ref == 'refs/heads/android-native-sdk' }}
-      - name: Unpack the persistent Preview signing key
-        if: steps.original_signing.outputs.available != 'true'
+      - name: Unpack the debug key
         env:
-          KEYSTORE: ${{ secrets.STARLING_PREVIEW_KEYSTORE_BASE64 || secrets.STARLING_DEBUG_KEYSTORE_BASE64 || secrets.HORIZON_ANDROID_KEYSTORE_BASE64 }}
-          KEY_ALIAS: ${{ secrets.STARLING_PREVIEW_KEY_ALIAS || (secrets.STARLING_DEBUG_KEYSTORE_BASE64 && 'androiddebugkey') || secrets.HORIZON_ANDROID_KEY_ALIAS || 'horizon-preview' }}
-          STORE_PASSWORD: ${{ secrets.STARLING_PREVIEW_STORE_PASSWORD || (secrets.STARLING_DEBUG_KEYSTORE_BASE64 && 'android') || secrets.HORIZON_ANDROID_STORE_PASSWORD || 'android' }}
-          KEY_PASSWORD: ${{ secrets.STARLING_PREVIEW_KEY_PASSWORD || (secrets.STARLING_DEBUG_KEYSTORE_BASE64 && 'android') || secrets.HORIZON_ANDROID_KEY_PASSWORD || 'android' }}
+          KEYSTORE: ${{ secrets.STARLING_DEBUG_KEYSTORE_BASE64 }}
         run: |
-          test -n "$KEYSTORE" || {
-            echo "Preview signing key is not configured. Run packaging/android/setup_signing.py for mode preview."
-            exit 1
-          }
-          umask 077
-          printf '%s' "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/starling-preview.jks"
-          echo "HORIZON_ANDROID_KEYSTORE=$RUNNER_TEMP/starling-preview.jks" >> "$GITHUB_ENV"
-          echo "HORIZON_ANDROID_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
-          echo "HORIZON_ANDROID_STORE_PASSWORD=$STORE_PASSWORD" >> "$GITHUB_ENV"
-          echo "HORIZON_ANDROID_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+          test -n "$KEYSTORE" || exit 0
+          mkdir -p target/android
+          echo "$KEYSTORE" | base64 -d > target/android/debug.keystore
       - name: The game and the mod API as dylibs
         run: python3 tools/android_native_sdk.py prepare
       - name: Build the APK
         env:
-          STARLING_NATIVE_BUILD_INTERNAL: '1'
           RUSTFLAGS: -C prefer-dynamic
+          SUNRISE_ANDROID_KEY_ALIAS: horizon-debug
         run: |
           python packaging/android/build_apk.py --abi arm64-v8a --profile "$PROFILE" --preview
           # The game's libraries as the APK has them, to check the mods' build leaves them as they are.
-          (cd "target/aarch64-linux-android/$PROFILE" && sha256sum libhorizon_android.so deps/lib*.so) > "$RUNNER_TEMP/game.sha256"
+          (cd "target/aarch64-linux-android/$PROFILE" && sha256sum libsunrise_android.so deps/lib*.so) > "$RUNNER_TEMP/game.sha256"
       - name: Fetch the catalog's packages of the mods
         run: |
           mkdir -p "$RUNNER_TEMP/hmods"
@@ -187,14 +154,14 @@ jobs:
               assert file["url"].startswith(host), file["url"]
               data = urllib.request.urlopen(file["url"], timeout=120).read()
               assert hashlib.sha256(data).hexdigest() == file["sha256"], project["id"]
-              open(f"{out}/{project['id']}.hmod", "wb").write(data)
+              open(f"{out}/{project['id']}.smod", "wb").write(data)
               print(project["id"], len(data))
           EOF
       - name: Build the mods beside the game
         env:
           RUSTFLAGS: -C prefer-dynamic
         run: |
-          python3 tools/android_native_sdk.py mods "$RUNNER_TEMP/native-libs" "$RUNNER_TEMP"/hmods/*.hmod --profile "$PROFILE" --abi arm64-v8a
+          python3 tools/android_native_sdk.py mods "$RUNNER_TEMP/native-libs" "$RUNNER_TEMP"/hmods/*.smod --profile "$PROFILE" --abi arm64-v8a
           # A mod library only loads beside the exact game it was linked against: the one in the APK.
           (cd "target/aarch64-linux-android/$PROFILE" && sha256sum --quiet -c "$RUNNER_TEMP/game.sha256") \
             || { echo "the mods' build changed the game's libraries: the mods don't match the APK"; exit 1; }
@@ -208,8 +175,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: starling-preview-dylib-arm64-v8a
-          path: target/android/starling-*.apk
+          name: preview-starling-extras-dylib-arm64-v8a
+          path: target/android/preview-starling-extras-*.apk
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
@@ -223,9 +190,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           short=${GITHUB_SHA:0:10}
-          apk="$RUNNER_TEMP/starling-preview-nightly-$short-arm64-v8a.apk"
-          cp target/android/starling-*-arm64-v8a.apk "$apk"
+          apk="$RUNNER_TEMP/preview-starling-extras-nightly-$short-arm64-v8a.apk"
+          cp target/android/preview-starling-extras-*-arm64-v8a.apk "$apk"
           gh release create "nightly-$short" "$apk" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-            --title "StarExtras: Preview nightly $(date -u +%Y-%m-%d) · $short (native mods)" \
-            --notes "StarExtras: Preview built from $GITHUB_SHA with the game as Rust libraries ($PROFILE profile), so native mods from Horizon's catalog load beside it. arm64-v8a only."
+            --title "Extras: Preview nightly $(date -u +%Y-%m-%d) · $short (native mods)" \
+            --notes "Extras: Preview built from $GITHUB_SHA with the game as Rust libraries ($PROFILE profile), so native mods from Sunrise's catalog load beside it. arm64-v8a only."
           echo "APK: https://github.com/$GITHUB_REPOSITORY/releases/download/nightly-$short/$(basename "$apk")"

@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in Starling does not work as it should.
+description: Something in Starling Extras does not work as it should.
 labels: [bug]
 body:
   - type: markdown
@@ -28,7 +28,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Starling version
+      label: Starling Extras version
       description: From the release you installed, or the commit of the build.
       placeholder: v0.1.0
   - type: dropdown
@@ -49,5 +49,5 @@ body:
     attributes:
       label: Log
       description: |
-        Attach `StarlingExtras/logs/latest.log` from your phone's storage, right after the problem. If you have opened Starling again since (or Android did it by itself after closing it), attach `StarlingExtras/logs/previous.log` too: the time before. Older times are in the `.log.gz` files beside them, named by date.
+        Attach `StarlingExtras/logs/latest.log` from your phone's storage, right after the problem. If you have opened Starling Extras again since (or Android did it by itself after closing it), attach `StarlingExtras/logs/previous.log` too: the time before. Older times are in the `.log.gz` files beside them, named by date.
       placeholder: Drop the file here.
