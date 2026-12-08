@@ -90,9 +90,42 @@ jobs:
           path: ${{ runner.temp }}/b
           if-no-files-found: ignore
 
+  prepare-debug-keystore:
+    if: github.repository == 'CihuyAkz/starling-extras'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: android-debug-keystore-${{ github.repository }}
+      cancel-in-progress: false
+    outputs:
+      generated: ${{ steps.ensure.outputs.generated }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Install the keystore encryption library
+        run: python -m pip install --disable-pip-version-check --no-input pynacl==1.6.2
+      - name: Create and persist the debug keystore when missing
+        id: ensure
+        env:
+          REPO_TOKEN: ${{ secrets.REPO_TOKEN }}
+        run: python .github/scripts/ensure_android_debug_keystore.py
+      - uses: actions/upload-artifact@v4
+        if: steps.ensure.outputs.generated == 'true'
+        with:
+          name: starling-debug-keystore-bootstrap
+          path: ${{ runner.temp }}/starling-debug-keystore.enc
+          if-no-files-found: error
+          retention-days: 1
+
   # The Preview APK with the game and the mod API as libraries of their own (tools/android_native_sdk.py), and
   # catalog native mods built beside it as libraries the game loads from its native-libs folder (android_lib.rs).
   apk:
+    needs: prepare-debug-keystore
+    if: always() && needs.prepare-debug-keystore.result != 'failure' && needs.prepare-debug-keystore.result != 'cancelled'
     runs-on: ubuntu-latest
     timeout-minutes: 150
     permissions:
@@ -122,13 +155,28 @@ jobs:
         with:
           shared-key: android-dylib-arm64-v8a
           save-if: ${{ github.ref == 'refs/heads/android-native-sdk' }}
-      - name: Unpack the debug key
+      - name: Unpack the existing debug key
+        if: needs.prepare-debug-keystore.outputs.generated != 'true'
         env:
           KEYSTORE: ${{ secrets.STARLING_DEBUG_KEYSTORE_BASE64 }}
         run: |
           test -n "$KEYSTORE" || exit 0
           mkdir -p target/android
           echo "$KEYSTORE" | base64 -d > target/android/debug.keystore
+      - uses: actions/download-artifact@v4
+        if: needs.prepare-debug-keystore.outputs.generated == 'true'
+        with:
+          name: starling-debug-keystore-bootstrap
+          path: ${{ runner.temp }}/starling-debug-keystore-bootstrap
+      - name: Restore the newly generated debug key
+        if: needs.prepare-debug-keystore.outputs.generated == 'true'
+        env:
+          REPO_TOKEN: ${{ secrets.REPO_TOKEN }}
+        run: |
+          python -m pip install --disable-pip-version-check --no-input pynacl==1.6.2
+          python .github/scripts/decrypt_android_debug_keystore.py \
+            "$RUNNER_TEMP/starling-debug-keystore-bootstrap/starling-debug-keystore.enc" \
+            target/android/debug.keystore
       - name: The game and the mod API as dylibs
         run: python3 tools/android_native_sdk.py prepare
       - name: Build the APK
