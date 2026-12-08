@@ -14,7 +14,7 @@ use std::{
 };
 use sunrise_mod_package::index::{self, Index};
 
-const LOADER: &str = "horizon";
+pub const LOADER: &str = "horizon";
 
 /// Horizon's published schema-1 registry.
 pub const INDEX_URL: &str = "https://horizon-rust.github.io/horizon-mods/index.json";
@@ -195,7 +195,8 @@ impl Source for Registry {
     }
 
     fn search(&self, query: &Query) -> Result<Vec<Project>, String> {
-        Ok(search(&index()?, query))
+        let index = index()?;
+        Ok(search(index.as_ref(), query))
     }
 
     fn project(&self, id: &str) -> Result<Project, String> {
